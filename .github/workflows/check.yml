@@ -1,0 +1,111 @@
+name: Check Up North
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+    inputs:
+      publish:
+        description: Publish to Pages
+        type: boolean
+        required: false
+        default: false
+
+permissions:
+  contents: read
+
+env:
+  GITLEAKS_VERSION: 8.30.1
+  GITLEAKS_SHA256: 551f6fc83ea457d62a0d98237cbad105af8d557003051f41f3e7ca7b3f2470eb
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    strategy:
+      fail-fast: false
+      matrix:
+        suite: [unit, e2e-desktop, e2e-phone]
+    concurrency:
+      group: up-north-check-${{ github.ref }}-${{ matrix.suite }}
+      cancel-in-progress: true
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          fetch-depth: 0
+      - uses: actions/setup-node@v6
+        with:
+          node-version-file: .nvmrc
+          cache: npm
+      - run: npm ci --ignore-scripts
+      - name: Install gitleaks
+        if: matrix.suite == 'unit'
+        run: |
+          base="https://github.com/gitleaks/gitleaks/releases/download/v${GITLEAKS_VERSION}"
+          curl -sSfL -o gitleaks.tar.gz "${base}/gitleaks_${GITLEAKS_VERSION}_linux_x64.tar.gz"
+          echo "${GITLEAKS_SHA256}  gitleaks.tar.gz" | sha256sum -c -
+          mkdir -p "$RUNNER_TEMP/gitleaks"
+          tar -xzf gitleaks.tar.gz -C "$RUNNER_TEMP/gitleaks" gitleaks
+          rm gitleaks.tar.gz
+          echo "$RUNNER_TEMP/gitleaks" >> "$GITHUB_PATH"
+      - name: Unit checks
+        if: matrix.suite == 'unit'
+        run: npm run check
+      - name: Scan git history for secrets
+        if: matrix.suite == 'unit'
+        run: gitleaks git . --no-banner --redact --config .gitleaks.toml
+      - name: Install Chromium
+        if: matrix.suite != 'unit'
+        run: npx playwright install --with-deps chromium
+      - name: Desktop browser tests
+        if: matrix.suite == 'e2e-desktop'
+        run: npx playwright test --project=desktop
+      - name: Phone browser tests
+        if: matrix.suite == 'e2e-phone'
+        run: npx playwright test --project=phone-portrait --project=phone-landscape
+
+  publish:
+    needs: check
+    if: github.event_name == 'workflow_dispatch' && inputs.publish
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    permissions:
+      actions: read
+      contents: read
+      pages: write
+      id-token: write
+    concurrency:
+      group: up-north-publish-${{ github.ref }}
+      cancel-in-progress: false
+    environment:
+      name: github-pages
+      url: ${{ steps.deploy.outputs.page_url }}
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          ref: ${{ github.sha }}
+          persist-credentials: false
+      - uses: actions/setup-node@v6
+        with:
+          node-version-file: .nvmrc
+      - name: Refuse a branch that moved during the checks
+        run: |
+          if [[ "$GITHUB_REF_TYPE" == branch ]]; then
+            head=$(git ls-remote --exit-code "$GITHUB_SERVER_URL/$GITHUB_REPOSITORY.git" "refs/heads/main" | cut -f1)
+            [[ "$head" == "$GITHUB_SHA" ]] || { echo "::error::main moved during checks. Publish its new revision."; exit 1; }
+          fi
+      - name: Wait for the push run of this revision
+        env:
+          GH_TOKEN: ${{ github.token }}
+          WORKFLOW_FILE: check.yml
+        run: node .github/scripts/push-checks.mjs
+      - name: Stamp the short revision
+        run: |
+          sed -i "s|<meta name=\"build\" content=\"dev\">|<meta name=\"build\" content=\"${GITHUB_SHA:0:7}\">|" site/index.html
+          grep -Fq "content=\"${GITHUB_SHA:0:7}\"" site/index.html
+      - uses: actions/upload-pages-artifact@v5
+        with:
+          path: site
+      - id: deploy
+        uses: actions/deploy-pages@v5

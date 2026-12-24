@@ -1,0 +1,8 @@
+{
+  "entry": "main.js",
+  "modules": [
+    "main.js",
+    "shell/title.js"
+  ],
+  "bytes": 798
+}

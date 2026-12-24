@@ -1,0 +1,19 @@
+title = "up-north gitleaks config"
+
+[extend]
+useDefault = true
+
+[allowlist]
+description = "hash list, lockfile, vendored code and binary-ish assets"
+paths = [
+  '''tests/forbidden\.sha256''',
+  '''package-lock\.json''',
+  '''site/vendor/.*''',
+  '''site/assets/.*''',
+]
+
+# Save-storage key names such as `up-north.valley.v1` are documented in the plan; they are not credentials.
+regexTarget = "match"
+regexes = [
+  '''(northwoods|up-north)\.(valley|settings|lock|winter-lights|journey|mapHeading)(\.v\d+)?''',
+]

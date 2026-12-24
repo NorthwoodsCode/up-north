@@ -1,0 +1,74 @@
+/* Placeholder title styles: fonts, a dark calm palette and a centred layout. No animation. */
+@font-face{font-family:Barlow;src:url(./assets/barlow-condensed.woff2);font-weight:600;font-display:swap}
+@font-face{font-family:Manrope;src:url(./assets/manrope-regular.woff2);font-weight:400;font-display:swap}
+@font-face{font-family:Manrope;src:url(./assets/manrope.woff2);font-weight:600 800;font-display:swap}
+
+:root {
+  --bg: #0b1620;
+  --ink: #e8eef2;
+  --muted: #9fb0bc;
+  --accent: #d9a441;
+  --line: #2a3d4b;
+}
+
+* { box-sizing: border-box; }
+
+html, body { margin: 0; min-height: 100%; background: var(--bg); color: var(--ink); }
+
+body {
+  font-family: Manrope, system-ui, sans-serif;
+  font-size: 1.125rem;
+  line-height: 1.5;
+}
+
+main {
+  min-height: 100vh;
+  min-height: 100dvh;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 0.75rem;
+  padding: 2rem 1.25rem;
+  text-align: center;
+}
+
+h1 {
+  margin: 0;
+  font-family: Barlow, Manrope, sans-serif;
+  font-weight: 600;
+  font-size: clamp(3rem, 12vw, 6rem);
+  letter-spacing: 0.04em;
+  line-height: 1;
+  text-transform: uppercase;
+}
+
+.subtitle { margin: 0; max-width: 32rem; font-size: 1.25rem; color: var(--ink); }
+.proof { margin: 0.5rem 0; max-width: 40rem; font-size: 0.95rem; color: var(--muted); }
+.note { margin: 0.5rem 0 0; color: var(--accent); font-weight: 600; }
+
+.actions { display: flex; flex-wrap: wrap; justify-content: center; gap: 0.75rem; margin-top: 1rem; }
+
+button {
+  font: inherit;
+  font-weight: 600;
+  min-height: 3rem;
+  padding: 0.5rem 1.5rem;
+  color: var(--ink);
+  background: #16283a;
+  border: 2px solid var(--accent);
+  border-radius: 0.5rem;
+}
+
+button:disabled {
+  color: var(--muted);
+  background: transparent;
+  border: 2px dashed var(--line);
+  cursor: not-allowed;
+}
+
+@media (max-height: 480px) {
+  main { gap: 0.4rem; padding: 1rem; }
+  .mark { width: 40px; height: 40px; }
+  h1 { font-size: 2.5rem; }
+}
