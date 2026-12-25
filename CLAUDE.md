@@ -11,7 +11,7 @@ A quiet Wisconsin-winter game about a brass-jointed wolf who reads the land. No 
 - Layer rule: content imports util and other content; sim imports sim and content; render imports sim, content and three; shell imports anything; nothing imports shell or main.js. No cycles. tests/graph.test.js enforces it.
 - Saves carry {v}. Never reject a save without backing it up first. Never write while a load is rejected.
 - Every effect has a reduced-motion variant and every sound a caption, on the day it is built.
-- The old repository at ~/code/repos/new-northwoods/northwoods is read-only: copy out of it, never write, install, run or commit inside it (D-55).
+- The earlier game repository (OLD, elsewhere on the owner's machine, path in the private plan) is read-only: copy out of it, never write, install, run or commit inside it (D-55).
 - Lifted code from the old repository is reformatted on port and never copied with its imports intact. Ported tests name their origin in a header comment.
 
 ## Architecture

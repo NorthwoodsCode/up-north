@@ -2,7 +2,7 @@ Sanitised public copy of ~/code/plans/northwoods-review-2026-12-24/review.md, 20
 
 # Northwoods — Wake the Pack: read-only review and the better version
 
-Date: 2026-12-24. Repo: ~/code/repos/new-northwoods/northwoods (a public repository with a public Pages site). No file in the repo was changed by this review.
+Date: 2026-12-24. Repo: the earlier repository (OLD) (an earlier repository of the owner). No file in the repo was changed by this review.
 
 Method: inline scouting, then three workflows: six read-only readers (one per gameplay layer), four independent redesign proposals scored by two judges, and two adversarial verifiers over the 24 factual claims this document cites. 11 claims confirmed, 13 confirmed with small corrections (folded in below), 0 refuted. File:line references are relative to the repo root and were checked against the code on 2026-12-24.
 

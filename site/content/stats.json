@@ -1,7 +1,7 @@
 {
-  "modules": 15,
-  "tests": 9,
-  "cases": 22,
+  "modules": 33,
+  "tests": 24,
+  "cases": 98,
   "cycles": 0,
-  "generated": "2026-12-24"
+  "generated": "2026-12-25"
 }

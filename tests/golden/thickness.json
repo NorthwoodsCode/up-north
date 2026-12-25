@@ -1,0 +1,506 @@
+[
+ {
+  "minutes": 30,
+  "label": "Squall",
+  "open": 12,
+  "thin": 2,
+  "edge": 10.44
+ },
+ {
+  "minutes": 90,
+  "label": "Squall",
+  "open": 13.6,
+  "thin": 2,
+  "edge": 11.79
+ },
+ {
+  "minutes": 150,
+  "label": "Snow",
+  "open": 18.25,
+  "thin": 2,
+  "edge": 15.71
+ },
+ {
+  "minutes": 210,
+  "label": "Clear",
+  "open": 18.9,
+  "thin": 2,
+  "edge": 16.26
+ },
+ {
+  "minutes": 270,
+  "label": "Clear",
+  "open": 19.14,
+  "thin": 2,
+  "edge": 16.46
+ },
+ {
+  "minutes": 330,
+  "label": "Clear",
+  "open": 19.32,
+  "thin": 2,
+  "edge": 16.61
+ },
+ {
+  "minutes": 390,
+  "label": "Clear",
+  "open": 17.31,
+  "thin": 2,
+  "edge": 14.91
+ },
+ {
+  "minutes": 450,
+  "label": "Snow",
+  "open": 14.85,
+  "thin": 2,
+  "edge": 12.84
+ },
+ {
+  "minutes": 510,
+  "label": "Squall",
+  "open": 11.6,
+  "thin": 2,
+  "edge": 10.1
+ },
+ {
+  "minutes": 570,
+  "label": "Squall",
+  "open": 10.31,
+  "thin": 2,
+  "edge": 9.01
+ },
+ {
+  "minutes": 630,
+  "label": "Squall",
+  "open": 11.16,
+  "thin": 2,
+  "edge": 9.73
+ },
+ {
+  "minutes": 690,
+  "label": "Snow",
+  "open": 14.01,
+  "thin": 2,
+  "edge": 12.14
+ },
+ {
+  "minutes": 750,
+  "label": "Clear",
+  "open": 14.01,
+  "thin": 2,
+  "edge": 12.14
+ },
+ {
+  "minutes": 810,
+  "label": "Clear",
+  "open": 14.12,
+  "thin": 2,
+  "edge": 12.23
+ },
+ {
+  "minutes": 870,
+  "label": "Clear",
+  "open": 14.31,
+  "thin": 2,
+  "edge": 12.39
+ },
+ {
+  "minutes": 930,
+  "label": "Clear",
+  "open": 14.56,
+  "thin": 2,
+  "edge": 12.6
+ },
+ {
+  "minutes": 990,
+  "label": "Snow",
+  "open": 14.85,
+  "thin": 2,
+  "edge": 12.84
+ },
+ {
+  "minutes": 1050,
+  "label": "Squall",
+  "open": 12.18,
+  "thin": 2,
+  "edge": 10.59
+ },
+ {
+  "minutes": 1110,
+  "label": "Squall",
+  "open": 11.44,
+  "thin": 2,
+  "edge": 9.96
+ },
+ {
+  "minutes": 1170,
+  "label": "Squall",
+  "open": 12.72,
+  "thin": 2,
+  "edge": 11.05
+ },
+ {
+  "minutes": 1230,
+  "label": "Snow",
+  "open": 15.88,
+  "thin": 2,
+  "edge": 13.71
+ },
+ {
+  "minutes": 1290,
+  "label": "Aurora",
+  "open": 15.99,
+  "thin": 2,
+  "edge": 13.8
+ },
+ {
+  "minutes": 1350,
+  "label": "Aurora",
+  "open": 16,
+  "thin": 2,
+  "edge": 13.81
+ },
+ {
+  "minutes": 1410,
+  "label": "Aurora",
+  "open": 16,
+  "thin": 2,
+  "edge": 13.81
+ },
+ {
+  "minutes": 1470,
+  "label": "Aurora",
+  "open": 17.98,
+  "thin": 2,
+  "edge": 15.48
+ },
+ {
+  "minutes": 1530,
+  "label": "Snow",
+  "open": 18.05,
+  "thin": 2,
+  "edge": 15.54
+ },
+ {
+  "minutes": 1590,
+  "label": "Squall",
+  "open": 13.63,
+  "thin": 2,
+  "edge": 11.81
+ },
+ {
+  "minutes": 1650,
+  "label": "Squall",
+  "open": 11.88,
+  "thin": 2,
+  "edge": 10.33
+ },
+ {
+  "minutes": 1710,
+  "label": "Squall",
+  "open": 13.35,
+  "thin": 2,
+  "edge": 11.58
+ },
+ {
+  "minutes": 1770,
+  "label": "Snow",
+  "open": 17.96,
+  "thin": 2,
+  "edge": 15.47
+ },
+ {
+  "minutes": 1830,
+  "label": "Clear",
+  "open": 16.81,
+  "thin": 2,
+  "edge": 14.5
+ },
+ {
+  "minutes": 1890,
+  "label": "Clear",
+  "open": 14.85,
+  "thin": 2,
+  "edge": 12.84
+ },
+ {
+  "minutes": 1950,
+  "label": "Clear",
+  "open": 14.56,
+  "thin": 2,
+  "edge": 12.6
+ },
+ {
+  "minutes": 2010,
+  "label": "Clear",
+  "open": 14.31,
+  "thin": 2,
+  "edge": 12.39
+ },
+ {
+  "minutes": 2070,
+  "label": "Snow",
+  "open": 14.12,
+  "thin": 2,
+  "edge": 12.23
+ },
+ {
+  "minutes": 2130,
+  "label": "Squall",
+  "open": 11.05,
+  "thin": 2,
+  "edge": 9.64
+ },
+ {
+  "minutes": 2190,
+  "label": "Squall",
+  "open": 10.01,
+  "thin": 2,
+  "edge": 8.76
+ },
+ {
+  "minutes": 2250,
+  "label": "Squall",
+  "open": 11.16,
+  "thin": 2,
+  "edge": 9.73
+ },
+ {
+  "minutes": 2310,
+  "label": "Snow",
+  "open": 14.31,
+  "thin": 2,
+  "edge": 12.39
+ },
+ {
+  "minutes": 2370,
+  "label": "Clear",
+  "open": 14.56,
+  "thin": 2,
+  "edge": 12.6
+ },
+ {
+  "minutes": 2430,
+  "label": "Clear",
+  "open": 14.85,
+  "thin": 2,
+  "edge": 12.84
+ },
+ {
+  "minutes": 2490,
+  "label": "Clear",
+  "open": 15.15,
+  "thin": 2,
+  "edge": 13.09
+ },
+ {
+  "minutes": 2550,
+  "label": "Clear",
+  "open": 15.44,
+  "thin": 2,
+  "edge": 13.34
+ },
+ {
+  "minutes": 2610,
+  "label": "Snow",
+  "open": 15.69,
+  "thin": 2,
+  "edge": 13.55
+ },
+ {
+  "minutes": 2670,
+  "label": "Squall",
+  "open": 12.91,
+  "thin": 2,
+  "edge": 11.21
+ },
+ {
+  "minutes": 2730,
+  "label": "Squall",
+  "open": 11.99,
+  "thin": 2,
+  "edge": 10.43
+ },
+ {
+  "minutes": 2790,
+  "label": "Squall",
+  "open": 13.04,
+  "thin": 2,
+  "edge": 11.31
+ },
+ {
+  "minutes": 2850,
+  "label": "Snow",
+  "open": 16,
+  "thin": 2,
+  "edge": 13.81
+ },
+ {
+  "minutes": 2910,
+  "label": "Aurora",
+  "open": 17.93,
+  "thin": 2,
+  "edge": 15.44
+ },
+ {
+  "minutes": 2970,
+  "label": "Aurora",
+  "open": 18.36,
+  "thin": 2,
+  "edge": 15.81
+ },
+ {
+  "minutes": 3030,
+  "label": "Aurora",
+  "open": 18.78,
+  "thin": 2,
+  "edge": 16.16
+ },
+ {
+  "minutes": 3090,
+  "label": "Clear",
+  "open": 19.1,
+  "thin": 2,
+  "edge": 16.43
+ },
+ {
+  "minutes": 3150,
+  "label": "Snow",
+  "open": 18.8,
+  "thin": 2,
+  "edge": 16.17
+ },
+ {
+  "minutes": 3210,
+  "label": "Squall",
+  "open": 13.35,
+  "thin": 2,
+  "edge": 11.58
+ },
+ {
+  "minutes": 3270,
+  "label": "Squall",
+  "open": 11.15,
+  "thin": 2,
+  "edge": 9.72
+ },
+ {
+  "minutes": 3330,
+  "label": "Squall",
+  "open": 11.89,
+  "thin": 2,
+  "edge": 10.34
+ },
+ {
+  "minutes": 3390,
+  "label": "Snow",
+  "open": 14.56,
+  "thin": 2,
+  "edge": 12.6
+ },
+ {
+  "minutes": 3450,
+  "label": "Clear",
+  "open": 14.31,
+  "thin": 2,
+  "edge": 12.39
+ },
+ {
+  "minutes": 3510,
+  "label": "Clear",
+  "open": 14.12,
+  "thin": 2,
+  "edge": 12.23
+ },
+ {
+  "minutes": 3570,
+  "label": "Clear",
+  "open": 14.01,
+  "thin": 2,
+  "edge": 12.14
+ },
+ {
+  "minutes": 3630,
+  "label": "Clear",
+  "open": 14.01,
+  "thin": 2,
+  "edge": 12.14
+ },
+ {
+  "minutes": 3690,
+  "label": "Snow",
+  "open": 14.12,
+  "thin": 2,
+  "edge": 12.23
+ },
+ {
+  "minutes": 3750,
+  "label": "Squall",
+  "open": 11.35,
+  "thin": 2,
+  "edge": 9.89
+ },
+ {
+  "minutes": 3810,
+  "label": "Squall",
+  "open": 10.56,
+  "thin": 2,
+  "edge": 9.23
+ },
+ {
+  "minutes": 3870,
+  "label": "Squall",
+  "open": 11.89,
+  "thin": 2,
+  "edge": 10.34
+ },
+ {
+  "minutes": 3930,
+  "label": "Snow",
+  "open": 15.15,
+  "thin": 2,
+  "edge": 13.09
+ },
+ {
+  "minutes": 3990,
+  "label": "Clear",
+  "open": 15.44,
+  "thin": 2,
+  "edge": 13.34
+ },
+ {
+  "minutes": 4050,
+  "label": "Aurora",
+  "open": 15.69,
+  "thin": 2,
+  "edge": 13.55
+ },
+ {
+  "minutes": 4110,
+  "label": "Aurora",
+  "open": 15.88,
+  "thin": 2,
+  "edge": 13.71
+ },
+ {
+  "minutes": 4170,
+  "label": "Aurora",
+  "open": 15.99,
+  "thin": 2,
+  "edge": 13.8
+ },
+ {
+  "minutes": 4230,
+  "label": "Snow",
+  "open": 16,
+  "thin": 2,
+  "edge": 13.81
+ },
+ {
+  "minutes": 4290,
+  "label": "Squall",
+  "open": 13.04,
+  "thin": 2,
+  "edge": 11.31
+ }
+]

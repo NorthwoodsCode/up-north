@@ -1,0 +1,185 @@
+{
+  "source": "OLD site/lib/region.js at the M1 session start, 20 Wausau sample points",
+  "rows": [
+    {
+      "name": "den",
+      "x": 0,
+      "z": 30,
+      "ground": 1.3380911413896772,
+      "terrain": 1.3380911413896772,
+      "shore": 11.847313134900649,
+      "region": "Pack den"
+    },
+    {
+      "name": "spawn",
+      "x": 0,
+      "z": 22,
+      "ground": 0.8657864693410677,
+      "terrain": 0.8657864693410677,
+      "shore": 3.3701831802157742,
+      "region": "Pack den"
+    },
+    {
+      "name": "ice hollow",
+      "x": 0,
+      "z": -26,
+      "ground": 1.4102132386278314,
+      "terrain": 1.4102132386278314,
+      "shore": 7.25048713590389,
+      "region": "Ice hollow"
+    },
+    {
+      "name": "signal station",
+      "x": 38,
+      "z": -12,
+      "ground": 0.42708805371488034,
+      "terrain": 0.42708805371488034,
+      "shore": 2.0010937925710834,
+      "region": "Signal station"
+    },
+    {
+      "name": "granite ridge",
+      "x": -39,
+      "z": -36,
+      "ground": 9.460858356104717,
+      "terrain": 9.460858356104717,
+      "shore": 12.83772233983162,
+      "region": "Granite ridge"
+    },
+    {
+      "name": "black spruce",
+      "x": -34,
+      "z": 27,
+      "ground": 1.8436605371555168,
+      "terrain": 1.8436605371555168,
+      "shore": 18.20385376106761,
+      "region": "Black spruce"
+    },
+    {
+      "name": "lake core",
+      "x": 9,
+      "z": -158,
+      "ground": 0,
+      "terrain": 0,
+      "shore": -100,
+      "region": "Lake Wausau"
+    },
+    {
+      "name": "weak ice",
+      "x": -63,
+      "z": -99,
+      "ground": 0,
+      "terrain": 0,
+      "shore": -48.658180047917995,
+      "region": "Lake Wausau"
+    },
+    {
+      "name": "downtown",
+      "x": 176,
+      "z": -336,
+      "ground": 3.8,
+      "terrain": 3.8,
+      "shore": 98.43505443039643,
+      "region": "The 400 Block"
+    },
+    {
+      "name": "rib mountain",
+      "x": -204,
+      "z": -308,
+      "ground": 98.00731631196761,
+      "terrain": 98.00731631196761,
+      "shore": 132.4883484840052,
+      "region": "Rib Mountain"
+    },
+    {
+      "name": "birch grove",
+      "x": 98,
+      "z": 57,
+      "ground": 2.6455150703742256,
+      "terrain": 2.6455150703742256,
+      "shore": 85.95639757567166,
+      "region": "Paper birch grove"
+    },
+    {
+      "name": "spruce feeder",
+      "x": -56,
+      "z": 84,
+      "ground": 4.096316950857932,
+      "terrain": 4.096316950857932,
+      "shore": 80.64282080373779,
+      "region": "Spruce cabin"
+    },
+    {
+      "name": "maple and oak",
+      "x": 37,
+      "z": 125,
+      "ground": 10.71990107687298,
+      "terrain": 10.71990107687298,
+      "shore": 110.60966650156413,
+      "region": "Maple and oak"
+    },
+    {
+      "name": "cedar swamp",
+      "x": -147,
+      "z": 13,
+      "ground": 1.9854241392242526,
+      "terrain": 1.9854241392242526,
+      "shore": 13.538573643095935,
+      "region": "Cedar swamp"
+    },
+    {
+      "name": "tamarack marsh",
+      "x": -207,
+      "z": 47,
+      "ground": 0.028638514788714257,
+      "terrain": 0.028638514788714257,
+      "shore": 0.4532733984759232,
+      "region": "Tamarack marsh"
+    },
+    {
+      "name": "glacial ledges",
+      "x": -120,
+      "z": 89,
+      "ground": 18.812207114072713,
+      "terrain": 18.812207114072713,
+      "shore": 96.81962967529216,
+      "region": "Glacial ledges"
+    },
+    {
+      "name": "dairy farm",
+      "x": 149,
+      "z": 143,
+      "ground": 14.666873425914073,
+      "terrain": 14.666873425914073,
+      "shore": 176.62845104788923,
+      "region": "Old dairy farm"
+    },
+    {
+      "name": "red pine rows",
+      "x": 88,
+      "z": 238,
+      "ground": 14.259962615715622,
+      "terrain": 14.259962615715622,
+      "shore": 232.48432785176217,
+      "region": "Red pine rows"
+    },
+    {
+      "name": "pond shore",
+      "x": 20,
+      "z": -60,
+      "ground": 0,
+      "terrain": 0,
+      "shore": -26.485454133209963,
+      "region": "Lake Wausau"
+    },
+    {
+      "name": "river bank",
+      "x": 49,
+      "z": -350,
+      "ground": 0,
+      "terrain": 0,
+      "shore": -13.582839393081608,
+      "region": "Downtown Wausau"
+    }
+  ]
+}
