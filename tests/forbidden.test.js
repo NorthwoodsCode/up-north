@@ -70,3 +70,23 @@ test('no file contains a forbidden word or word pair', () => {
   }
   assert.deepEqual(failures, [], `forbidden content found:\n${failures.join('\n')}`);
 });
+
+// Machine paths never belong in the tree. The patterns are built from parts so that this file does not match itself.
+const MACHINE_PATHS = ['/' + 'tmp/', '/' + 'home/'];
+
+test('no text file contains a machine path', () => {
+  const failures = [];
+  for (const { full, relative } of walk(ROOT)) {
+    const buffer = fs.readFileSync(full);
+    if (buffer.includes(0)) {
+      continue;
+    }
+    const text = buffer.toString('utf8');
+    for (const pattern of MACHINE_PATHS) {
+      if (text.includes(pattern)) {
+        failures.push(`${relative} contains ${pattern}`);
+      }
+    }
+  }
+  assert.deepEqual(failures, [], `machine paths found:\n${failures.join('\n')}`);
+});

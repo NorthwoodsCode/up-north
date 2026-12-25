@@ -17,7 +17,8 @@
     "stats": "node tools/stats.mjs",
     "forbid": "node tools/forbid.mjs",
     "scan": "node tools/scan-assets.mjs",
-    "export:wolf": "node tools/export-wolf.mjs --web && node tools/export-wolf.mjs --web --lite"
+    "export:wolf": "node tools/export-wolf.mjs --web && node tools/export-wolf.mjs --web --lite",
+    "export:check": "node tools/export-wolf.mjs --check"
   },
   "devDependencies": {
     "@playwright/test": "1.66.0"

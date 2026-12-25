@@ -3,7 +3,7 @@
 Up North is a quiet Wisconsin-winter game about Timber, a brass-jointed wolf who reads the land. It is a new repository,
 built from the owner's earlier game by lifting the parts that held up. The first act, "First Light", opens in Wausau.
 
-Status: M0: skeleton and pipeline. Nothing playable yet.
+Status: M2b. The simulation and the wolf rig are built and tested; nothing is playable yet.
 
 ## Run
 
@@ -31,8 +31,8 @@ npm run check
 
 ## AI disclosure
 
-Some textures and the hero plates were generated with an image model; each is listed with its prompt in
-[docs/provenance.md](docs/provenance.md). The wolf model and all code are original work.
+No generated image is carried yet; if one is, it is listed with its prompt in [docs/provenance.md](docs/provenance.md).
+The wolf model and all code are original work.
 
 ## License
 

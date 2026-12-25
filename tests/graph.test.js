@@ -58,6 +58,16 @@ test('imports respect the layer rule', () => {
   assert.deepEqual(violations, []);
 });
 
+test('render/light.js is the only render module that imports sim/winter.js', () => {
+  const importers = [];
+  for (const [name, info] of graph.modules) {
+    if (name.startsWith('render/') && info.imports.includes('sim/winter.js')) {
+      importers.push(name);
+    }
+  }
+  assert.deepEqual(importers.sort(), ['render/light.js']);
+});
+
 test('no import path mentions a banned scope', () => {
   const bannedWords = ['casi' + 'no', 'pedes' + 'trian', 'weap' + 'on', 'anna' + 'belle'];
   const banned = new RegExp(bannedWords.join('|'), 'i');

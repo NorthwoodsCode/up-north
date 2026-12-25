@@ -1,6 +1,6 @@
 # Provenance
 
-Every shipped asset is listed here with where it came from. Paths are relative to `site/`.
+Every shipped asset is listed here with where it came from. Paths are relative to `site/`, except files under `art/`, which are keyed `art/<file>`.
 
 | file | kind | source | tool or author | date | prompt | human edits | licence |
 | --- | --- | --- | --- | --- | --- | --- | --- |
@@ -8,6 +8,10 @@ Every shipped asset is listed here with where it came from. Paths are relative t
 | `assets/manrope.woff2` | font | `@fontsource/manrope` 5.2.6, the variable file used for weights 600 to 800 (see `site/style.css`) | Manrope Project Authors | 2019 (font), packaged 2025 | none | none | SIL OFL 1.1 |
 | `assets/manrope-regular.woff2` | font | `@fontsource/manrope` 5.2.6, the static weight-400 file (see `site/style.css`) | Manrope Project Authors | 2019 (font), packaged 2025 | none | none | SIL OFL 1.1 |
 | `assets/mark.svg` | logo mark | original; geometric wolf-head line mark, hand-drawn SVG, no AI, no text | project author | carried from the source repository | none | hand-drawn | original work, MIT (LICENSE) |
+| `assets/timber.glb.gz` | model | exported by `tools/export-wolf.mjs` from the rig and `art/sculpt.json.gz`; no prompt, no AI image | `tools/export-wolf.mjs` | 2026-12-24 | none | none | MIT with the code (LICENSE) |
+| `assets/timber-lite.glb.gz` | model | exported by `tools/export-wolf.mjs --web --lite` from the rig and `art/sculpt.json.gz`; no prompt, no AI image | `tools/export-wolf.mjs` | 2026-12-24 | none | none | MIT with the code (LICENSE) |
+| `art/sculpt.json.gz` | sculpt data | OLD's Blender 4.3 script `art/sculpt.py` over the rig's profiles; carried unchanged | Blender 4.3 (in OLD) | carried from the source repository | none | none | MIT with the code (LICENSE) |
+| `art/sculpt.py` | script | OLD's Blender 4.3 sculpting script that produced `art/sculpt.json.gz`; carried unchanged, not run by any tool or test here | project author (in OLD) | carried from the source repository | none | none | MIT with the code (LICENSE) |
 
 ## To be added
 

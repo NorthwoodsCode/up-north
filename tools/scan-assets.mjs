@@ -33,6 +33,16 @@ function stripMetadata(file) {
   return true;
 }
 
+// A binary glTF carries its readable text (names, generator, extras) in the JSON chunk; the BIN chunk is vertex data whose
+// bytes form printable runs by chance (M2b found a three-letter hit in 6.6 MB of geometry), so only the JSON chunk is scanned.
+function textOf(buffer) {
+  if (buffer.length >= 20 && buffer.readUInt32LE(0) === 0x46546c67) {
+    const jsonLength = buffer.readUInt32LE(12);
+    return buffer.subarray(20, Math.min(buffer.length, 20 + jsonLength));
+  }
+  return buffer;
+}
+
 function printableRuns(buffer) {
   return buffer.toString('latin1').match(/[\x20-\x7e]{4,}/g) || [];
 }
@@ -50,9 +60,16 @@ function provenanceMissing(files) {
     }
   }
   const siteAssets = path.join(REPO_ROOT, 'site') + path.sep;
+  const artFiles = path.join(REPO_ROOT, 'art') + path.sep;
   return files
-    .filter((file) => file.startsWith(siteAssets))
-    .map((file) => path.relative(path.join(REPO_ROOT, 'site'), file).split(path.sep).join('/'))
+    .map((file) => {
+      if (file.startsWith(siteAssets)) {
+        return path.relative(path.join(REPO_ROOT, 'site'), file);
+      }
+      return file.startsWith(artFiles) ? path.relative(REPO_ROOT, file) : null;
+    })
+    .filter((relative) => relative !== null)
+    .map((relative) => relative.split(path.sep).join('/'))
     .filter((relative) => !rows.has(relative));
 }
 
@@ -81,6 +98,7 @@ function main() {
         problems.push(`${relative}: not a valid gzip file`);
       }
     }
+    scanned = textOf(scanned);
     for (const run of printableRuns(scanned)) {
       const words = run.toLowerCase().split(/[^a-z]+/).filter(Boolean);
       for (let position = 0; position < words.length; position += 1) {

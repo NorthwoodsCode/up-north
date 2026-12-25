@@ -18,7 +18,7 @@ A quiet Wisconsin-winter game about a brass-jointed wolf who reads the land. No 
 site/content (data), site/sim (DOM-free rules and state), site/render (Three.js builders, render/wolf for the rig), site/shell (DOM, input, HUD, audio, the ?test=1 hook), tools/ (manifest, stats, forbid, scan-assets, export-wolf, steps-diagram), tests/ (node:test for sim and content on tests/fixture.js, @playwright/test under tests/e2e, golden files under tests/golden).
 
 ## Commands
-nvm use · npm start · npm test · npm run test:e2e · npm run check · npm run manifest · npm run stats · npm run export:wolf · npm run scan
+nvm use · npm start · npm test · npm run test:e2e · npm run check · npm run manifest · npm run stats · npm run export:wolf · npm run export:check · npm run scan
 
 ## Working agreement
 One milestone per session from docs/build-plan.md. Tests first, on the fixture. Gate recorded in §8 before the next milestone. Ask before push, tag or publish. Keep the README under 60 lines.
