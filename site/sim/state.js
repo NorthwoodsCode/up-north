@@ -9,6 +9,9 @@ export function createState(seed = 1) {
 }
 
 export function step(s, input = {}, dt) {
+  if (!(dt > 0) || !Number.isFinite(dt)) {
+    return;
+  }
   const count = Math.max(1, Math.ceil(dt * 90));
   const h = dt / count;
   const subs = subsystems();

@@ -1,11 +1,13 @@
-// New for M1: the hourly thickness table over the three-day cycle is pinned, with its first-light and squall extremes and the load limits.
+// New for M1, extended at M2a: the hourly thickness table over the three-day cycle is pinned, with its first-light and squall extremes,
+// the dip-based thin ice (weak patch, lake-core field, dark lead) and the load limits.
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import {readFileSync} from 'node:fs';
-import {thickness, onIce, carries} from '../site/sim/ice-thickness.js';
+import {thickness, onIce, carries, loadLimit} from '../site/sim/ice-thickness.js';
 import {ice} from '../site/content/tuning.js';
 import {firstLight} from '../site/sim/winter.js';
-import {den} from '../site/sim/region.js';
+import {den, shoreDistance} from '../site/sim/region.js';
+import {thinIceZones, dipAt} from '../site/content/thin-ice.js';
 import {thicknessTable, goldenPath} from '../tools/thickness-table.mjs';
 
 const golden = JSON.parse(readFileSync(goldenPath, 'utf8'));
@@ -61,5 +63,43 @@ test('carries agrees with thickness against the thresholds', () => {
     for (const [load, limit] of Object.entries(loads)) {
       assert.equal(carries(core.x, core.z, row.minutes, load), thickness(core.x, core.z, row.minutes) >= limit);
     }
+  }
+});
+
+const approach = {x: 31, z: -158};
+const lead = thinIceZones.find(zone => zone.name === 'dark lead');
+const midday = 720;
+
+test('the weak patch floors at the thin centre at every row', () => {
+  for (const row of table) assert.equal(row.thin, ice.thinCentre, String(row.minutes));
+});
+
+test('at first light the approach carries a fast sled, at midday it carries only a crawling sled', () => {
+  assert.ok(carries(approach.x, approach.z, firstLight, 'sledFast'));
+  assert.ok(thickness(approach.x, approach.z, firstLight) >= ice.sledFast);
+  assert.ok(!carries(approach.x, approach.z, midday, 'sledFast'));
+  assert.ok(carries(approach.x, approach.z, midday, 'sledCrawl'));
+});
+
+test('the dark lead carries the companion at first light and refuses it at midday', () => {
+  assert.ok(thickness(lead.x, lead.z, firstLight) >= ice.companionRefuse);
+  assert.ok(thickness(lead.x, lead.z, midday) < ice.companionRefuse);
+  assert.equal(loadLimit('companion'), ice.companionRefuse);
+});
+
+test('the lake-core field never digs deeper than 6 cm along the east approach', () => {
+  for (let x = 160; x >= core.x; x--) assert.ok(dipAt(x, core.z) <= 6, String(x));
+});
+
+test('every thin-ice zone centre is open water', () => {
+  for (const zone of thinIceZones) assert.ok(shoreDistance(zone.x, zone.z) < 0, zone.name);
+});
+
+test('the pond centre is below the walker and companion limits at every golden row while the open pond stays at the open value', () => {
+  for (const row of table) {
+    assert.ok(thickness(0, 1, row.minutes) < ice.walkerBreak, 'centre ' + row.minutes);
+    assert.ok(thickness(0, 1, row.minutes) < ice.companionRefuse, 'centre ' + row.minutes);
+    assert.equal(thickness(0, 12, row.minutes), thickness(core.x, core.z, row.minutes), 'south rim ' + row.minutes);
+    assert.equal(thickness(0, -10, row.minutes), thickness(core.x, core.z, row.minutes), 'north rim ' + row.minutes);
   }
 });

@@ -1,8 +1,10 @@
 // Ported from OLD site/lib/gps.js: map pins and the GPS route with thin-ice and sled-trail weights; bridges, roads, boats, north atlas cut.
+// Thin ice is thickness below the load's limit (M2a); content/thin-ice.js is a fifth import line.
 import {route} from './navigation.js';
 import {distance, radius, northEdge} from './region.js';
-import {thinZones, thinIceAt} from './travel.js';
+import {thickness, loadLimit} from './ice-thickness.js';
 import {trailHalfWidth, sledDistance, trailApproach} from '../content/sled-trails.js';
+import {thinIceZones} from '../content/thin-ice.js';
 
 // Invert the atlas projection onto the Wausau extent.
 export function mapPin(u, v) {
@@ -16,9 +18,15 @@ const onTrail = (x, z) => sledDistance(x, z) < trailHalfWidth;
 // possible to leave the trail for an off-trail pin.
 function localWeight(s) {
   const follow = s.sled && onTrail(s.x, s.z) ? onTrail : null;
-  const ice = thinZones.some(p => distance(s, p) < 80);
+  const ice = thinIceZones.some(p => distance(s, p) < 80);
   if (!follow && !ice) return null;
-  return (x, z) => ice && thinIceAt(x, z, s.relay?.lake) ? 8 : follow && !follow(x, z) ? 2.4 : 1;
+  const limit = loadLimit(s.sled ? 'sledFast' : 'walker');
+  return (x, z) => {
+    if (ice && thickness(x, z, s.minutes, s.sky) < limit) {
+      return 8;
+    }
+    return follow && !follow(x, z) ? 2.4 : 1;
+  };
 }
 
 // Route only through loaded collision tiles. Keep this cache separate from

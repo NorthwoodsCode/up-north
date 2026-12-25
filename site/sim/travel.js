@@ -1,9 +1,13 @@
 // Ported from OLD site/lib/travel.js: walker speed, grip, stamina, jump, wet coat and thin-ice stress; river wading kept.
-// Cut at M1: the dock, the backwater, skating, the dash and the outfit.
+// Cut at M1: the dock, the backwater, skating, the dash and the outfit. Cut at M2a: OLD's weak-ice list and relay-stabilised ice;
+// thin ice is now thickness below the walker's break load. The warmth subsystem sets s.staminaCap and s.sprintFactor.
 import {ground, shoreDistance} from './region.js';
 import {clamp} from './util.js';
 import {onDeck, riverX} from './waystations.js';
 import {habitatAt} from './habitats.js';
+import {thickness, onIce} from './ice-thickness.js';
+import {conditions, firstLight} from './winter.js';
+import {ice as iceLimits} from '../content/tuning.js';
 
 const {sin, cos, hypot, exp} = Math;
 
@@ -12,18 +16,12 @@ export function current(x, z) {
   return z < -297 && z > -495 && !onDeck(x, z) && Math.abs(x - riverX(z) - 2.8 * sin(z * .33)) < 3.8;
 }
 
-// Keep the Lake Wausau waypoint and the approaches to the ice hollow clear.
-// The Wausau thin spots beyond the one weak patch are laid out at M2a.
-export const weakIce = [{x: -63, z: -99}];
-export const thinRadius = 8;
-export const cracks = [];
-export const thinZones = [...weakIce, ...cracks];
-
-export function thinIceAt(x, z, stabilized) {
-  return !stabilized && thinZones.some(p => (p.x - x) ** 2 + (p.z - z) ** 2 < thinRadius ** 2);
+// Ice under the walker too thin to bear the walker's weight, from the clock and sky the state carries.
+export function onThinIce(s) {
+  if (!onIce(s.x, s.z)) return false;
+  const minutes = s.minutes ?? firstLight;
+  return thickness(s.x, s.z, minutes, s.sky ?? conditions(minutes)) < iceLimits.walkerBreak;
 }
-
-export const onThinIce = s => thinIceAt(s.x, s.z, s.relay?.lake);
 
 // Sample across a few strides. Small drifts tilt the rig without constantly
 // changing its speed. A jump keeps a world-space arc over uneven ground.
@@ -47,13 +45,13 @@ export function travel(s, input, dt, yaw = s.yaw) {
   const slope = ice || mag < .01 ? 0 : (ground(x + dx * 2, z + dz * 2) - ground(x - dx * 2, z - dz * 2)) * .25;
   const grade = clamp(slope, -.62, 1);
   const site = ice || wading ? null : habitatAt(x, z);
-  const pace = sprint ? 10 : input.walk ? 2.35 : 5.5;
+  const pace = sprint ? 10 * (s.sprintFactor ?? 1) : input.walk ? 2.35 : 5.5;
   const speed = (wading ? .58 : site?.speed ?? 1) * pace * (1 - (grade > 0 ? .44 : .22) * grade);
   // Wind blows east. Change effort without steering the player or
   // interfering with a precision approach.
   const wind = s.sky?.sheltered ? 0 : storm;
   const drain = .128 * (1 + Math.max(0, grade) * .8) * (s.relay?.lit ? .65 : 1) * (1 - wind * dx * (dx < 0 ? .45 : .18));
-  s.stamina = clamp(s.stamina + dt * (sprint ? -drain : .098), 0, 1);
+  s.stamina = clamp(s.stamina + dt * (sprint ? -drain : .098), 0, s.staminaCap ?? 1);
   if (s.stamina === 0) s.tired = true;
   if (s.stamina > .28) s.tired = false;
 
@@ -79,13 +77,16 @@ export function travel(s, input, dt, yaw = s.yaw) {
       s.landed = s.time;
     }
   }
+  s.pace = hypot(s.vx, s.vz);
   const stress = thin && !s.lift && (old > 6.45 || s.impact > .6);
   s.stress = clamp(s.stress + dt * (stress ? 1.05 : -.85), 0, 1);
   if (s.stress >= 1) {
     s.stress = 0;
     s.fracture = {x: s.x, z: s.z, time: s.time};
+    s.wet = 1;
     s.vx *= .32;
     s.vz *= .32;
+    s.pace = hypot(s.vx, s.vz);
     s.stamina = Math.max(0, s.stamina - .26);
     s.tired = true;
     return 'Ice buckled · Trot or jump over cracks';

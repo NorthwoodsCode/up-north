@@ -87,3 +87,25 @@ test('the standard subsystems save the walker with its relay flags and tiles as 
   assert.equal(blob.position.relay.city, true);
   clear();
 });
+
+test('step ignores a zero, negative or non-finite dt and leaves every numeric field finite', () => {
+  clear();
+  const s = world(2);
+  const before = JSON.stringify(save(s));
+  for (const dt of [0, NaN, -.1, Infinity]) {
+    step(s, {}, dt);
+  }
+  assert.equal(JSON.stringify(save(s)), before);
+  step(s, {forward: 1}, .1);
+  const numbers = [];
+  for (const owner of [s, s.companion]) {
+    for (const value of Object.values(owner)) {
+      if (typeof value === 'number') {
+        numbers.push(value);
+      }
+    }
+  }
+  assert.ok(numbers.length > 10);
+  assert.ok(numbers.every(Number.isFinite));
+  clear();
+});

@@ -1,4 +1,5 @@
 // The M1 gate: the walker hikes spawn -> ice hollow -> spawn in under 240 steps, never inside a solid, and survives a reload.
+// M2a: drive() is real; the stub case became a short lake drive (the sled gates live in tests/sled.test.js).
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import {world, hike, reload, drive} from './fixture.js';
@@ -70,6 +71,10 @@ test('the clock recomputes shelter on the first step, once the walker has a posi
   assert.equal(s.sky.sheltered, true); // spawn lies within 10 m of the den
 });
 
-test('drive is an honest stub until the sled lands', () => {
-  assert.throws(() => drive(world(), spawn), /sim\/sled\.js at M2a/);
+test('drive mounts the den sled under the walker and arrives on the lake', () => {
+  const s = world(1, {at: {x: 40, z: -120}});
+  const steps = drive(s, {x: 40, z: -150}, 300);
+  assert.ok(steps >= 0, `the sled did not arrive, stopped at ${s.x}, ${s.z}`);
+  assert.ok(s.sled, 'the walker is still mounted');
+  assert.equal(s.fracture, null);
 });

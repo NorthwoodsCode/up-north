@@ -1,9 +1,10 @@
-// Owns ice thickness in centimetres (D-13): a pure function of place, clock minutes and sky, plus the load thresholds.
+// Owns ice thickness in centimetres (D-13): a pure function of place, clock minutes and sky,
+// open ice minus the thin-ice dips, plus the load thresholds.
 // The night history comes from conditions(minutes) while the sky argument supplies only snow and storm, so a caller's sky
 // should be conditions(minutes) or its per-frame copy.
 import {ice} from '../content/tuning.js';
 import {shoreDistance} from './region.js';
-import {thinRadius, thinZones} from './travel.js';
+import {dipAt} from '../content/thin-ice.js';
 import {conditions, cycle, firstLight} from './winter.js';
 import {clamp} from './util.js';
 
@@ -48,10 +49,7 @@ function openThickness(minutes, sky) {
 
 export function thickness(x, z, minutes, sky = conditions(minutes)) {
   const open = openThickness(minutes, sky);
-  let nearest = Infinity;
-  for (const p of thinZones) nearest = Math.min(nearest, Math.hypot(p.x - x, p.z - z));
-  if (nearest >= thinRadius) return open;
-  return ice.thinCentre + (open - ice.thinCentre) * smoothstep(nearest / thinRadius);
+  return Math.max(ice.thinCentre, open - dipAt(x, z));
 }
 
 export const onIce = (x, z) => shoreDistance(x, z) < 0;
@@ -63,6 +61,8 @@ const limits = {
   companion: ice.companionRefuse
 };
 
+export const loadLimit = load => limits[load];
+
 export function carries(x, z, minutes, load) {
-  return thickness(x, z, minutes) >= limits[load];
+  return thickness(x, z, minutes) >= loadLimit(load);
 }

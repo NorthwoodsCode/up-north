@@ -4,503 +4,647 @@
   "label": "Squall",
   "open": 12,
   "thin": 2,
-  "edge": 10.44
+  "edge": 5.75,
+  "approach": 8,
+  "lead": 5
  },
  {
   "minutes": 90,
   "label": "Squall",
   "open": 13.6,
   "thin": 2,
-  "edge": 11.79
+  "edge": 7.35,
+  "approach": 9.6,
+  "lead": 6.6
  },
  {
   "minutes": 150,
   "label": "Snow",
   "open": 18.25,
   "thin": 2,
-  "edge": 15.71
+  "edge": 12,
+  "approach": 14.25,
+  "lead": 11.25
  },
  {
   "minutes": 210,
   "label": "Clear",
   "open": 18.9,
   "thin": 2,
-  "edge": 16.26
+  "edge": 12.65,
+  "approach": 14.9,
+  "lead": 11.9
  },
  {
   "minutes": 270,
   "label": "Clear",
   "open": 19.14,
   "thin": 2,
-  "edge": 16.46
+  "edge": 12.89,
+  "approach": 15.14,
+  "lead": 12.14
  },
  {
   "minutes": 330,
   "label": "Clear",
   "open": 19.32,
   "thin": 2,
-  "edge": 16.61
+  "edge": 13.07,
+  "approach": 15.32,
+  "lead": 12.32
  },
  {
   "minutes": 390,
   "label": "Clear",
   "open": 17.31,
   "thin": 2,
-  "edge": 14.91
+  "edge": 11.06,
+  "approach": 13.31,
+  "lead": 10.31
  },
  {
   "minutes": 450,
   "label": "Snow",
   "open": 14.85,
   "thin": 2,
-  "edge": 12.84
+  "edge": 8.6,
+  "approach": 10.85,
+  "lead": 7.85
  },
  {
   "minutes": 510,
   "label": "Squall",
   "open": 11.6,
   "thin": 2,
-  "edge": 10.1
+  "edge": 5.35,
+  "approach": 7.6,
+  "lead": 4.6
  },
  {
   "minutes": 570,
   "label": "Squall",
   "open": 10.31,
   "thin": 2,
-  "edge": 9.01
+  "edge": 4.06,
+  "approach": 6.31,
+  "lead": 3.31
  },
  {
   "minutes": 630,
   "label": "Squall",
   "open": 11.16,
   "thin": 2,
-  "edge": 9.73
+  "edge": 4.91,
+  "approach": 7.16,
+  "lead": 4.16
  },
  {
   "minutes": 690,
   "label": "Snow",
   "open": 14.01,
   "thin": 2,
-  "edge": 12.14
+  "edge": 7.76,
+  "approach": 10.01,
+  "lead": 7.01
  },
  {
   "minutes": 750,
   "label": "Clear",
   "open": 14.01,
   "thin": 2,
-  "edge": 12.14
+  "edge": 7.76,
+  "approach": 10.01,
+  "lead": 7.01
  },
  {
   "minutes": 810,
   "label": "Clear",
   "open": 14.12,
   "thin": 2,
-  "edge": 12.23
+  "edge": 7.87,
+  "approach": 10.12,
+  "lead": 7.12
  },
  {
   "minutes": 870,
   "label": "Clear",
   "open": 14.31,
   "thin": 2,
-  "edge": 12.39
+  "edge": 8.06,
+  "approach": 10.31,
+  "lead": 7.31
  },
  {
   "minutes": 930,
   "label": "Clear",
   "open": 14.56,
   "thin": 2,
-  "edge": 12.6
+  "edge": 8.31,
+  "approach": 10.56,
+  "lead": 7.56
  },
  {
   "minutes": 990,
   "label": "Snow",
   "open": 14.85,
   "thin": 2,
-  "edge": 12.84
+  "edge": 8.6,
+  "approach": 10.85,
+  "lead": 7.85
  },
  {
   "minutes": 1050,
   "label": "Squall",
   "open": 12.18,
   "thin": 2,
-  "edge": 10.59
+  "edge": 5.93,
+  "approach": 8.18,
+  "lead": 5.18
  },
  {
   "minutes": 1110,
   "label": "Squall",
   "open": 11.44,
   "thin": 2,
-  "edge": 9.96
+  "edge": 5.19,
+  "approach": 7.44,
+  "lead": 4.44
  },
  {
   "minutes": 1170,
   "label": "Squall",
   "open": 12.72,
   "thin": 2,
-  "edge": 11.05
+  "edge": 6.47,
+  "approach": 8.72,
+  "lead": 5.72
  },
  {
   "minutes": 1230,
   "label": "Snow",
   "open": 15.88,
   "thin": 2,
-  "edge": 13.71
+  "edge": 9.63,
+  "approach": 11.88,
+  "lead": 8.88
  },
  {
   "minutes": 1290,
   "label": "Aurora",
   "open": 15.99,
   "thin": 2,
-  "edge": 13.8
+  "edge": 9.74,
+  "approach": 11.99,
+  "lead": 8.99
  },
  {
   "minutes": 1350,
   "label": "Aurora",
   "open": 16,
   "thin": 2,
-  "edge": 13.81
+  "edge": 9.75,
+  "approach": 12,
+  "lead": 9
  },
  {
   "minutes": 1410,
   "label": "Aurora",
   "open": 16,
   "thin": 2,
-  "edge": 13.81
+  "edge": 9.75,
+  "approach": 12,
+  "lead": 9
  },
  {
   "minutes": 1470,
   "label": "Aurora",
   "open": 17.98,
   "thin": 2,
-  "edge": 15.48
+  "edge": 11.73,
+  "approach": 13.98,
+  "lead": 10.98
  },
  {
   "minutes": 1530,
   "label": "Snow",
   "open": 18.05,
   "thin": 2,
-  "edge": 15.54
+  "edge": 11.8,
+  "approach": 14.05,
+  "lead": 11.05
  },
  {
   "minutes": 1590,
   "label": "Squall",
   "open": 13.63,
   "thin": 2,
-  "edge": 11.81
+  "edge": 7.38,
+  "approach": 9.63,
+  "lead": 6.63
  },
  {
   "minutes": 1650,
   "label": "Squall",
   "open": 11.88,
   "thin": 2,
-  "edge": 10.33
+  "edge": 5.63,
+  "approach": 7.88,
+  "lead": 4.88
  },
  {
   "minutes": 1710,
   "label": "Squall",
   "open": 13.35,
   "thin": 2,
-  "edge": 11.58
+  "edge": 7.1,
+  "approach": 9.35,
+  "lead": 6.35
  },
  {
   "minutes": 1770,
   "label": "Snow",
   "open": 17.96,
   "thin": 2,
-  "edge": 15.47
+  "edge": 11.71,
+  "approach": 13.96,
+  "lead": 10.96
  },
  {
   "minutes": 1830,
   "label": "Clear",
   "open": 16.81,
   "thin": 2,
-  "edge": 14.5
+  "edge": 10.56,
+  "approach": 12.81,
+  "lead": 9.81
  },
  {
   "minutes": 1890,
   "label": "Clear",
   "open": 14.85,
   "thin": 2,
-  "edge": 12.84
+  "edge": 8.6,
+  "approach": 10.85,
+  "lead": 7.85
  },
  {
   "minutes": 1950,
   "label": "Clear",
   "open": 14.56,
   "thin": 2,
-  "edge": 12.6
+  "edge": 8.31,
+  "approach": 10.56,
+  "lead": 7.56
  },
  {
   "minutes": 2010,
   "label": "Clear",
   "open": 14.31,
   "thin": 2,
-  "edge": 12.39
+  "edge": 8.06,
+  "approach": 10.31,
+  "lead": 7.31
  },
  {
   "minutes": 2070,
   "label": "Snow",
   "open": 14.12,
   "thin": 2,
-  "edge": 12.23
+  "edge": 7.87,
+  "approach": 10.12,
+  "lead": 7.12
  },
  {
   "minutes": 2130,
   "label": "Squall",
   "open": 11.05,
   "thin": 2,
-  "edge": 9.64
+  "edge": 4.8,
+  "approach": 7.05,
+  "lead": 4.05
  },
  {
   "minutes": 2190,
   "label": "Squall",
   "open": 10.01,
   "thin": 2,
-  "edge": 8.76
+  "edge": 3.76,
+  "approach": 6.01,
+  "lead": 3.01
  },
  {
   "minutes": 2250,
   "label": "Squall",
   "open": 11.16,
   "thin": 2,
-  "edge": 9.73
+  "edge": 4.91,
+  "approach": 7.16,
+  "lead": 4.16
  },
  {
   "minutes": 2310,
   "label": "Snow",
   "open": 14.31,
   "thin": 2,
-  "edge": 12.39
+  "edge": 8.06,
+  "approach": 10.31,
+  "lead": 7.31
  },
  {
   "minutes": 2370,
   "label": "Clear",
   "open": 14.56,
   "thin": 2,
-  "edge": 12.6
+  "edge": 8.31,
+  "approach": 10.56,
+  "lead": 7.56
  },
  {
   "minutes": 2430,
   "label": "Clear",
   "open": 14.85,
   "thin": 2,
-  "edge": 12.84
+  "edge": 8.6,
+  "approach": 10.85,
+  "lead": 7.85
  },
  {
   "minutes": 2490,
   "label": "Clear",
   "open": 15.15,
   "thin": 2,
-  "edge": 13.09
+  "edge": 8.9,
+  "approach": 11.15,
+  "lead": 8.15
  },
  {
   "minutes": 2550,
   "label": "Clear",
   "open": 15.44,
   "thin": 2,
-  "edge": 13.34
+  "edge": 9.19,
+  "approach": 11.44,
+  "lead": 8.44
  },
  {
   "minutes": 2610,
   "label": "Snow",
   "open": 15.69,
   "thin": 2,
-  "edge": 13.55
+  "edge": 9.44,
+  "approach": 11.69,
+  "lead": 8.69
  },
  {
   "minutes": 2670,
   "label": "Squall",
   "open": 12.91,
   "thin": 2,
-  "edge": 11.21
+  "edge": 6.66,
+  "approach": 8.91,
+  "lead": 5.91
  },
  {
   "minutes": 2730,
   "label": "Squall",
   "open": 11.99,
   "thin": 2,
-  "edge": 10.43
+  "edge": 5.74,
+  "approach": 7.99,
+  "lead": 4.99
  },
  {
   "minutes": 2790,
   "label": "Squall",
   "open": 13.04,
   "thin": 2,
-  "edge": 11.31
+  "edge": 6.79,
+  "approach": 9.04,
+  "lead": 6.04
  },
  {
   "minutes": 2850,
   "label": "Snow",
   "open": 16,
   "thin": 2,
-  "edge": 13.81
+  "edge": 9.75,
+  "approach": 12,
+  "lead": 9
  },
  {
   "minutes": 2910,
   "label": "Aurora",
   "open": 17.93,
   "thin": 2,
-  "edge": 15.44
+  "edge": 11.68,
+  "approach": 13.93,
+  "lead": 10.93
  },
  {
   "minutes": 2970,
   "label": "Aurora",
   "open": 18.36,
   "thin": 2,
-  "edge": 15.81
+  "edge": 12.11,
+  "approach": 14.36,
+  "lead": 11.36
  },
  {
   "minutes": 3030,
   "label": "Aurora",
   "open": 18.78,
   "thin": 2,
-  "edge": 16.16
+  "edge": 12.53,
+  "approach": 14.78,
+  "lead": 11.78
  },
  {
   "minutes": 3090,
   "label": "Clear",
   "open": 19.1,
   "thin": 2,
-  "edge": 16.43
+  "edge": 12.85,
+  "approach": 15.1,
+  "lead": 12.1
  },
  {
   "minutes": 3150,
   "label": "Snow",
   "open": 18.8,
   "thin": 2,
-  "edge": 16.17
+  "edge": 12.55,
+  "approach": 14.8,
+  "lead": 11.8
  },
  {
   "minutes": 3210,
   "label": "Squall",
   "open": 13.35,
   "thin": 2,
-  "edge": 11.58
+  "edge": 7.1,
+  "approach": 9.35,
+  "lead": 6.35
  },
  {
   "minutes": 3270,
   "label": "Squall",
   "open": 11.15,
   "thin": 2,
-  "edge": 9.72
+  "edge": 4.9,
+  "approach": 7.15,
+  "lead": 4.15
  },
  {
   "minutes": 3330,
   "label": "Squall",
   "open": 11.89,
   "thin": 2,
-  "edge": 10.34
+  "edge": 5.64,
+  "approach": 7.89,
+  "lead": 4.89
  },
  {
   "minutes": 3390,
   "label": "Snow",
   "open": 14.56,
   "thin": 2,
-  "edge": 12.6
+  "edge": 8.31,
+  "approach": 10.56,
+  "lead": 7.56
  },
  {
   "minutes": 3450,
   "label": "Clear",
   "open": 14.31,
   "thin": 2,
-  "edge": 12.39
+  "edge": 8.06,
+  "approach": 10.31,
+  "lead": 7.31
  },
  {
   "minutes": 3510,
   "label": "Clear",
   "open": 14.12,
   "thin": 2,
-  "edge": 12.23
+  "edge": 7.87,
+  "approach": 10.12,
+  "lead": 7.12
  },
  {
   "minutes": 3570,
   "label": "Clear",
   "open": 14.01,
   "thin": 2,
-  "edge": 12.14
+  "edge": 7.76,
+  "approach": 10.01,
+  "lead": 7.01
  },
  {
   "minutes": 3630,
   "label": "Clear",
   "open": 14.01,
   "thin": 2,
-  "edge": 12.14
+  "edge": 7.76,
+  "approach": 10.01,
+  "lead": 7.01
  },
  {
   "minutes": 3690,
   "label": "Snow",
   "open": 14.12,
   "thin": 2,
-  "edge": 12.23
+  "edge": 7.87,
+  "approach": 10.12,
+  "lead": 7.12
  },
  {
   "minutes": 3750,
   "label": "Squall",
   "open": 11.35,
   "thin": 2,
-  "edge": 9.89
+  "edge": 5.1,
+  "approach": 7.35,
+  "lead": 4.35
  },
  {
   "minutes": 3810,
   "label": "Squall",
   "open": 10.56,
   "thin": 2,
-  "edge": 9.23
+  "edge": 4.31,
+  "approach": 6.56,
+  "lead": 3.56
  },
  {
   "minutes": 3870,
   "label": "Squall",
   "open": 11.89,
   "thin": 2,
-  "edge": 10.34
+  "edge": 5.64,
+  "approach": 7.89,
+  "lead": 4.89
  },
  {
   "minutes": 3930,
   "label": "Snow",
   "open": 15.15,
   "thin": 2,
-  "edge": 13.09
+  "edge": 8.9,
+  "approach": 11.15,
+  "lead": 8.15
  },
  {
   "minutes": 3990,
   "label": "Clear",
   "open": 15.44,
   "thin": 2,
-  "edge": 13.34
+  "edge": 9.19,
+  "approach": 11.44,
+  "lead": 8.44
  },
  {
   "minutes": 4050,
   "label": "Aurora",
   "open": 15.69,
   "thin": 2,
-  "edge": 13.55
+  "edge": 9.44,
+  "approach": 11.69,
+  "lead": 8.69
  },
  {
   "minutes": 4110,
   "label": "Aurora",
   "open": 15.88,
   "thin": 2,
-  "edge": 13.71
+  "edge": 9.63,
+  "approach": 11.88,
+  "lead": 8.88
  },
  {
   "minutes": 4170,
   "label": "Aurora",
   "open": 15.99,
   "thin": 2,
-  "edge": 13.8
+  "edge": 9.74,
+  "approach": 11.99,
+  "lead": 8.99
  },
  {
   "minutes": 4230,
   "label": "Snow",
   "open": 16,
   "thin": 2,
-  "edge": 13.81
+  "edge": 9.75,
+  "approach": 12,
+  "lead": 9
  },
  {
   "minutes": 4290,
   "label": "Squall",
   "open": 13.04,
   "thin": 2,
-  "edge": 11.31
+  "edge": 6.79,
+  "approach": 9.04,
+  "lead": 6.04
  }
 ]

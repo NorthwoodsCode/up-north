@@ -83,6 +83,8 @@ export const walkerSubsystem = {
   },
   step(s, input, dt) {
     if (Number.isFinite(input.yaw)) s.yaw = input.yaw;
+    // A mounted walker is carried by the sled subsystem, which places s.x, s.z and s.y.
+    if (s.sled) return;
     if (input.jump && s.lift === 0 && s.vertical === 0) s.vertical = 6.45;
     const alert = travel(s, input, dt);
     if (alert) {
