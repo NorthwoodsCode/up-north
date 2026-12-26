@@ -1,4 +1,4 @@
-Sanitised public copy of the owner's private review.md, 2026-12-24; names, addresses and pointers to the old private content replaced by roles per D-34 and D-56.
+Sanitised public copy of the owner's private review.md, 2026-12-25; names, addresses and pointers to the old private content replaced by roles per D-34 and D-56.
 
 # Northwoods — Wake the Pack: read-only review and the better version
 

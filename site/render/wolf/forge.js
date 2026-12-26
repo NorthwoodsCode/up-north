@@ -6,44 +6,50 @@ import * as T from '../../vendor/three.module.min.js';
 
 // Mesh construction stays in the local frame of each joint. Hundreds of screws,
 // shutters and scales are batched into one indexed draw per moving rigid part.
-const V=(x, y, z)=>new T.Vector3(x, y, z);
-const unit=V(0, 1, 0);
-export const iron=0x253043, carbon=0x0b111b, steel=0x51647b, silver=0x94a7b7,
-copper=0xad582f, brass=0xdd9654, amber=0xff9b24, white=0xffeb9c;
+const V = (x, y, z) => new T.Vector3(x, y, z);
+const unit = V(0, 1, 0);
+export const iron = 0x253043;
+export const carbon = 0x0b111b;
+export const steel = 0x51647b;
+export const silver = 0x94a7b7;
+export const copper = 0xad582f;
+export const brass = 0xdd9654;
+export const amber = 0xff9b24;
+export const white = 0xffeb9c;
 
 function finish(lite) {
   // A tile of two independent noise channels for the direction of machining
   // and the much coarser dusting of ice. Generated once, sampled in part space.
-  let seed=3791;
-  const map=new Uint8Array(256*256*4);
-  for(let i=0; i<map.length; i++) {
-    seed=(seed*16807)%2147483647;
-    map[i]=seed%256;
+  let seed = 3791;
+  const map = new Uint8Array(256 * 256 * 4);
+  for (let i = 0; i < map.length; i++) {
+    seed = (seed * 16807) % 2147483647;
+    map[i] = seed % 256;
   }
-  const texture=new T.DataTexture(map, 256, 256);
-  texture.wrapS=texture.wrapT=T.RepeatWrapping;
-  texture.magFilter=T.LinearFilter;
-  texture.minFilter=T.LinearMipmapLinearFilter;
-  texture.generateMipmaps=true;
-  texture.needsUpdate=true;
+  const texture = new T.DataTexture(map, 256, 256);
+  texture.wrapS = texture.wrapT = T.RepeatWrapping;
+  texture.magFilter = T.LinearFilter;
+  texture.minFilter = T.LinearMipmapLinearFilter;
+  texture.generateMipmaps = true;
+  texture.needsUpdate = true;
   return new T.ShaderMaterial({
-    defines:lite?{LITE:1}:{},
-    uniforms:{
+    defines: lite ? {LITE: 1} : {},
+    uniforms: {
       ...shadowUniforms(),
-      scan:{value:new T.Vector3(0, 0, -4)},
-      clipScan:{value:false},
-      snow:{value:1},
-      wet:{value:0},
-      damage:{value:0},
-      health:{value:1},
-      grain:{value:texture},
-      power:{value:12},
-      horizon:{value:null},
-      metal:{value:null},
-      machining:{value:null},
-      signal:{value:new T.Vector2(0, -100)}
+      scan: {value: new T.Vector3(0, 0, -4)},
+      clipScan: {value: false},
+      snow: {value: 1},
+      wet: {value: 0},
+      damage: {value: 0},
+      health: {value: 1},
+      grain: {value: texture},
+      power: {value: 12},
+      horizon: {value: null},
+      metal: {value: null},
+      machining: {value: null},
+      signal: {value: new T.Vector2(0, -100)}
     },
-    vertexShader:`
+    vertexShader: `
       attribute vec3 alloy;
       attribute float lamp;
       varying vec3 normalW, world, local, tint;
@@ -57,7 +63,7 @@ function finish(lite) {
         world=p.xyz;
         gl_Position=projectionMatrix*(modelViewMatrix*vec4(position,1.));
       }`,
-    fragmentShader:`
+    fragmentShader: `
       ${environment}
       ${shade}
       ${moonlight}
@@ -223,27 +229,33 @@ function finish(lite) {
 }
 
 export function forge(detail, lite, model, sculpt) {
-  const material=finish(lite), batches=new Map(), shapes=new Map();
-  const steps=detail&&!lite?16:8;
-  const joints=new Map();
-  function joint(parent, name, x=0, y=0, z=0) {
-    const pivot=new T.Group();
+  const material = finish(lite);
+  const batches = new Map();
+  const shapes = new Map();
+  const steps = detail && !lite ? 16 : 8;
+  const joints = new Map();
+  function joint(parent, name, x = 0, y = 0, z = 0) {
+    const pivot = new T.Group();
     joints.set(name, pivot);
-    pivot.name=name;
+    pivot.name = name;
     pivot.position.set(x, y, z);
     parent.add(pivot);
     return pivot;
   }
-  function add(parent, geometry, color, pos, rotation, scale, delay=0) {
-    if(!batches.has(parent)) {
-      batches.set(parent, {pos:[], norm:[], index:[], color:[], lamp:[]});
+  function add(parent, geometry, color, pos, rotation, scale, delay = 0) {
+    if (!batches.has(parent)) {
+      batches.set(parent, {pos: [], norm: [], index: [], color: [], lamp: []});
     }
-    const b=batches.get(parent);
-    const m=new T.Matrix4().compose(pos, rotation, scale);
-    const n=new T.Matrix3().getNormalMatrix(m);
-    const p=V(), a=geometry.attributes, offset=b.pos.length/3;
-    const red=(color>>16)/255, green=((color>>8)&255)/255, blue=(color&255)/255;
-    for(let i=0; i<a.position.count; i++) {
+    const b = batches.get(parent);
+    const m = new T.Matrix4().compose(pos, rotation, scale);
+    const n = new T.Matrix3().getNormalMatrix(m);
+    const p = V();
+    const a = geometry.attributes;
+    const offset = b.pos.length / 3;
+    const red = (color >> 16) / 255;
+    const green = ((color >> 8) & 255) / 255;
+    const blue = (color & 255) / 255;
+    for (let i = 0; i < a.position.count; i++) {
       p.fromBufferAttribute(a.position, i).applyMatrix4(m);
       b.pos.push(p.x, p.y, p.z);
       p.fromBufferAttribute(a.normal, i).applyNormalMatrix(n);
@@ -251,99 +263,106 @@ export function forge(detail, lite, model, sculpt) {
       b.color.push(red, green, blue);
       b.lamp.push(delay);
     }
-    for(const i of geometry.index.array) {
-      b.index.push(i+offset);
+    for (const i of geometry.index.array) {
+      b.index.push(i + offset);
     }
   }
   function shape(id, build) {
-    if(!shapes.has(id)) {
+    if (!shapes.has(id)) {
       shapes.set(id, build());
     }
     return shapes.get(id);
   }
-  function bulb(node, color, p, axes, delay=0) {
-    const geo=shape('sphere', ()=>new T.SphereGeometry(1, steps, steps/2));
+  function bulb(node, color, p, axes, delay = 0) {
+    const geo = shape('sphere', () => new T.SphereGeometry(1, steps, steps / 2));
     add(node, geo, color, V(...p), new T.Quaternion(), V(...axes), delay);
   }
-  function tube(node, color, start, end, r, tip=r, delay=0, n=steps) {
-    const a=V(...start), d=V(...end).sub(a), length=d.length();
-    const g=shape('bar'+n+':'+tip/r, ()=>new T.CylinderGeometry(tip/r, 1, 1, n));
+  function tube(node, color, start, end, r, tip = r, delay = 0, n = steps) {
+    const a = V(...start);
+    const d = V(...end).sub(a);
+    const length = d.length();
+    const g = shape('bar' + n + ':' + tip / r, () => new T.CylinderGeometry(tip / r, 1, 1, n));
     add(node, g, color, a.addScaledVector(d, .5), new T.Quaternion().setFromUnitVectors(unit, d.normalize()), V(r, length, r), delay);
   }
-  function rim(node, color, p, r, width, delay=0, arc=Math.PI*2, angle=0) {
-    const n=Math.max(6, Math.ceil((detail&&!lite?48:16)*arc/(Math.PI*2)));
-    const g=shape('rim'+width/r+':'+arc, ()=>new T.TorusGeometry(1, width/r, detail&&!lite?6:4, n, arc));
+  function rim(node, color, p, r, width, delay = 0, arc = Math.PI * 2, angle = 0) {
+    const n = Math.max(6, Math.ceil((detail && !lite ? 48 : 16) * arc / (Math.PI * 2)));
+    const g = shape('rim' + width / r + ':' + arc, () => new T.TorusGeometry(1, width / r, detail && !lite ? 6 : 4, n, arc));
     add(node, g, color, V(...p), new T.Quaternion().setFromAxisAngle(V(0, 0, 1), angle), V(r, r, r), delay);
   }
-  function cable(node, color, path, r, delay=0) {
-    const curve=new T.CatmullRomCurve3(path.map(p=>V(...p)));
-    const g=new T.TubeGeometry(curve, detail&&!lite?12:5, r, detail&&!lite?6:4, false);
+  function cable(node, color, path, r, delay = 0) {
+    const curve = new T.CatmullRomCurve3(path.map(p => V(...p)));
+    const g = new T.TubeGeometry(curve, detail && !lite ? 12 : 5, r, detail && !lite ? 6 : 4, false);
     add(node, g, color, V(), new T.Quaternion(), V(1, 1, 1), delay);
   }
   // Rings run from -X to +X. Each defines height, two radii and optional Z.
-  function profile(sections, n, sharp=false) {
-    const vertices=[], indices=[];
-    for(const [i, [x, y, h, w, z=0]] of sections.entries()) {
-      for(let j=0; j<n; j++) {
-        const t=(j+(sharp?0:.5))*2*Math.PI/n;
-        const ridge=sharp&&j===0?1.33:1;
-        vertices.push(x, y+h*ridge*Math.cos(t), z+w*Math.sin(t));
-        if(i) {
-          const a=i*n+j, b=i*n+(j+1)%n;
-          indices.push(a-n, b-n, a, b-n, b, a);
+  function profile(sections, n, sharp = false) {
+    const vertices = [];
+    const indices = [];
+    for (const [i, [x, y, h, w, z = 0]] of sections.entries()) {
+      for (let j = 0; j < n; j++) {
+        const t = (j + (sharp ? 0 : .5)) * 2 * Math.PI / n;
+        const ridge = sharp && j === 0 ? 1.33 : 1;
+        vertices.push(x, y + h * ridge * Math.cos(t), z + w * Math.sin(t));
+        if (i) {
+          const a = i * n + j;
+          const b = i * n + (j + 1) % n;
+          indices.push(a - n, b - n, a, b - n, b, a);
         }
       }
     }
-    const last=(sections.length-1)*n;
-    for(let j=1; j<n-1; j++) {
-      indices.push(0, j+1, j, last, last+j, last+j+1);
+    const last = (sections.length - 1) * n;
+    for (let j = 1; j < n - 1; j++) {
+      indices.push(0, j + 1, j, last, last + j, last + j + 1);
     }
-    const g=new T.BufferGeometry();
+    const g = new T.BufferGeometry();
     g.setAttribute('position', new T.Float32BufferAttribute(vertices, 3));
     g.setIndex(indices);
     g.computeVertexNormals();
     return g;
   }
-  function hull(node, color, sections, n=steps, delay=0) {
+  function hull(node, color, sections, n = steps, delay = 0) {
     add(node, profile(sections, n), color, V(), new T.Quaternion(), V(1, 1, 1), delay);
   }
-  function blade(node, color, root, tip, out, width, depth, delay=0) {
-    const x=V(...root).sub(V(...tip)), length=x.length();
+  function blade(node, color, root, tip, out, width, depth, delay = 0) {
+    const x = V(...root).sub(V(...tip));
+    const length = x.length();
     x.normalize();
-    const z=x.clone().cross(V(...out)).normalize(), y=z.clone().cross(x);
-    const q=new T.Quaternion().setFromRotationMatrix(new T.Matrix4().makeBasis(x, y, z));
-    const g=shape('quill', ()=>profile([
+    const z = x.clone().cross(V(...out)).normalize();
+    const y = z.clone().cross(x);
+    const q = new T.Quaternion().setFromRotationMatrix(new T.Matrix4().makeBasis(x, y, z));
+    const g = shape('quill', () => profile([
       [0, 0, .035, .012], [.17, .33, .16, .23], [.48, .54, .41, .645],
       [.74, .42, .67, 1], [.96, 0, .57, .77], [1, -.2, .39, .55]
-    ], detail&&!lite?8:6, true));
+    ], detail && !lite ? 8 : 6, true));
     add(node, g, color, V(...tip), q, V(length, depth, width), delay);
   }
   function attach(node, geo) {
-    const part=new T.Mesh(geo, material);
-    part.name=node.name+' shell';
+    const part = new T.Mesh(geo, material);
+    part.name = node.name + ' shell';
     node.add(part);
   }
   function assemble() {
-    if(model) {
-      for(const [name, geo] of model) {
+    if (model) {
+      for (const [name, geo] of model) {
         attach(joints.get(name), geo);
       }
     }
-    for(const [node, b] of batches) {
-      if(sculpt?.[node.name]) {
-        const [points, normals, colors, indices]=sculpt[node.name], offset=b.pos.length/3;
+    for (const [node, b] of batches) {
+      if (sculpt?.[node.name]) {
+        const [points, normals, colors, indices] = sculpt[node.name];
+        const offset = b.pos.length / 3;
         b.pos.push(...points);
         b.norm.push(...normals);
-        for(const c of colors) {
-          b.color.push((c>>16)/255, ((c>>8)&255)/255, (c&255)/255);
+        for (const c of colors) {
+          b.color.push((c >> 16) / 255, ((c >> 8) & 255) / 255, (c & 255) / 255);
           b.lamp.push(0);
         }
-        for(const i of indices) {
-          b.index.push(offset+i);
+        for (const i of indices) {
+          b.index.push(offset + i);
         }
       }
-      const geo=new T.BufferGeometry();
-      for(const [name, v, d] of [['position', b.pos, 3], ['normal', b.norm, 3], ['alloy', b.color, 3], ['lamp', b.lamp, 1]]) {
+      const geo = new T.BufferGeometry();
+      for (const [name, v, d] of [['position', b.pos, 3], ['normal', b.norm, 3], ['alloy', b.color, 3], ['lamp', b.lamp, 1]]) {
         geo.setAttribute(name, new T.Float32BufferAttribute(v, d));
       }
       geo.setIndex(b.index);
@@ -355,10 +374,10 @@ export function forge(detail, lite, model, sculpt) {
   }
   // The same runtime trim fits the shipped GLBs and the procedural rig.
   // Keep it separate from the base geometry baked by export-wolf.
-  const trim={tube, blade, hull};
-  const skip=()=>{};
-  if(model) {
-    return {joint, hull:skip, tube:skip, rim:skip, cable:skip, bulb:skip, blade:skip, assemble, trim};
+  const trim = {tube, blade, hull};
+  const skip = () => {};
+  if (model) {
+    return {joint, hull: skip, tube: skip, rim: skip, cable: skip, bulb: skip, blade: skip, assemble, trim};
   }
   return {joint, hull, tube, rim, cable, bulb, blade, assemble, trim};
 }

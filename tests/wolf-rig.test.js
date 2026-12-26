@@ -4,16 +4,16 @@
 // rig's own meshes (keys keep the ' shell' suffix): per part, SHA-256 of the '|'-joined SHA-256 digests of position, normal, alloy, lamp
 // and index, 'none' where one is missing. wolf-parts.json (tests/wolf-model.test.js) hashes the decoded GLB parts (keys without the
 // suffix): SHA-256 over the concatenated raw bytes of the same five arrays, and was recorded from OLD's exporter before the port.
+// Rigs: the plain and detailed rigs come from tests/fixture-rig.js, shared because those cases only read names and counts; the pelt
+// case poses the rig and attaches skin meshes to it, so it builds its own.
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import fs from 'node:fs';
-import zlib from 'node:zlib';
-import { createWolf } from '../site/render/wolf/wolf.js';
 import { winterWolf } from '../site/render/wolf/pelt.js';
 import { winterCoat } from '../site/render/wolf/coat.js';
 import { rigPartHashes } from '../tools/export-wolf.mjs';
+import { fullRig, freshRig, plainRig } from './fixture-rig.js';
 
-const sculpt = JSON.parse(zlib.gunzipSync(fs.readFileSync(new URL('../art/sculpt.json.gz', import.meta.url))));
 const GOLDEN_PATH = new URL('./golden/rig-parts.json', import.meta.url);
 
 const PART_NAMES = [
@@ -68,7 +68,7 @@ test('the four wolf surface modules import under Node without a DOM', async () =
 });
 
 test('the plain rig has 7 pins, 4 limbs, 7 tail joints and the root Timber', () => {
-  const rig = createWolf(false, true);
+  const rig = plainRig();
   assert.equal(rig.pins.length, 7);
   assert.equal(rig.limbs.length, 4);
   assert.equal(rig.tail.length, 7);
@@ -76,7 +76,7 @@ test('the plain rig has 7 pins, 4 limbs, 7 tail joints and the root Timber', () 
 });
 
 test('the detailed sculpted rig has the 41 GLB part names', () => {
-  const rig = createWolf(true, false, null, sculpt);
+  const rig = fullRig();
   const names = [];
   rig.root.traverse((object) => {
     if (object.isMesh) {
@@ -88,7 +88,7 @@ test('the detailed sculpted rig has the 41 GLB part names', () => {
 });
 
 test('winterWolf attaches skin meshes to rig joints and show() runs', () => {
-  const rig = createWolf(true, true, null, sculpt);
+  const rig = freshRig(true, true);
   const wolf = winterWolf(rig, {}, true);
   assert.ok(wolf.skin.length > 0);
   const joints = new Set();

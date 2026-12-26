@@ -2,6 +2,7 @@
 // runtime coat and spine cases, and the seven inspection points staying finite. Dropped (not carried): camera parallax, jump and duck
 // prompts, 'jump takes off anywhere on the ground', planted pads in lane changes, the under-ice camera, pressure marks with the run;
 // adaptive quality is now tests/quality.test.js.
+// Rigs: every case poses or dresses its rig, so each builds its own (tests/fixture-rig.js is for read-only cases).
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import fs from 'node:fs';

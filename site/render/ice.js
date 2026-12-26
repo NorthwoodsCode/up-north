@@ -8,16 +8,16 @@ import {shade} from './optics.js';
 // in the material when sampling the mirror texture.
 export function reflectCamera(mirror, camera, toward) {
   mirror.copy(camera);
-  mirror.position.y*=-1;
+  mirror.position.y *= -1;
   camera.getWorldDirection(toward);
-  toward.y*=-1;
+  toward.y *= -1;
   mirror.up.set(0, -1, 0);
   mirror.lookAt(toward.add(mirror.position));
 }
 
 // Air pockets and veins sit on separate planes within the ice. Refraction
 // displaces their apparent positions as the eye moves past the surface.
-export const strata=`
+export const strata = `
   uniform sampler2D inclusions;
   uniform float ignition;
   vec3 strata(vec2 p,vec3 v,vec2 scratches,float frost){
@@ -37,25 +37,27 @@ export const strata=`
 
 // A small patch of granular snow stays behind on the ice when Timber rises.
 export function drift(track, maps, sun, light) {
-  const g=new T.PlaneGeometry(3.1, 4.9, light?56:152, light?84:226).rotateX(-Math.PI/2);
+  const g = new T.PlaneGeometry(3.1, 4.9, light ? 56 : 152, light ? 84 : 226).rotateX(-Math.PI / 2);
   g.translate(0, 0, -.41);
-  const p=g.attributes.position;
-  const feet=Array.from({length:4}, ()=>new T.Vector3());
-  const hill=(x, z, rx, rz)=>Math.exp(-(x*x/(rx*rx)+z*z/(rz*rz)));
-  for(let i=0; i<p.count; i++) {
-    const x=p.getX(i), z=p.getZ(i), u=Math.abs(x);
-    const body=hill(u-.4, z+.32, .4, 1.06);
-    const muzzle=hill(u-.227, z+1.35, .159, .294);
-    const blanket=hill(u-.19, z+.27, .48, 1.29);
-    const noise=.011*Math.cos(z*23+x*11)*Math.sin(x*17-z*6)+.004*Math.sin(x*67+z*49);
-    const compression=hill(u-.264, z+.976, .142, .234)+.83*hill(u-.238, z-.422, .165, .193);
-    p.setY(i, -.036+(body*.121+muzzle*.137+blanket*.052)*(1+.13*Math.sin(12*z+14*x))
-      +noise-.066*compression);
+  const p = g.attributes.position;
+  const feet = Array.from({length: 4}, () => new T.Vector3());
+  const hill = (x, z, rx, rz) => Math.exp(-(x * x / (rx * rx) + z * z / (rz * rz)));
+  for (let i = 0; i < p.count; i++) {
+    const x = p.getX(i);
+    const z = p.getZ(i);
+    const u = Math.abs(x);
+    const body = hill(u - .4, z + .32, .4, 1.06);
+    const muzzle = hill(u - .227, z + 1.35, .159, .294);
+    const blanket = hill(u - .19, z + .27, .48, 1.29);
+    const noise = .011 * Math.cos(z * 23 + x * 11) * Math.sin(x * 17 - z * 6) + .004 * Math.sin(x * 67 + z * 49);
+    const compression = hill(u - .264, z + .976, .142, .234) + .83 * hill(u - .238, z - .422, .165, .193);
+    p.setY(i, -.036 + (body * .121 + muzzle * .137 + blanket * .052) * (1 + .13 * Math.sin(12 * z + 14 * x))
+      + noise - .066 * compression);
   }
   g.computeVertexNormals();
-  const material=new T.ShaderMaterial({
-    uniforms:{...sun, ice:{value:maps.lake}, grains:{value:maps.inclusions}, feet:{value:feet}},
-    vertexShader:`
+  const material = new T.ShaderMaterial({
+    uniforms: {...sun, ice: {value: maps.lake}, grains: {value: maps.inclusions}, feet: {value: feet}},
+    vertexShader: `
       uniform vec3 feet[4];
       varying float compression;
       varying vec3 p,n;
@@ -75,7 +77,7 @@ export function drift(track, maps, sun, light) {
         }
         gl_Position=projectionMatrix*viewMatrix*vec4(p,1.);
       }`,
-    fragmentShader:`
+    fragmentShader: `
       ${shade}
       uniform sampler2D ice,grains;
       varying float compression;
@@ -93,14 +95,14 @@ export function drift(track, maps, sun, light) {
         gl_FragColor=vec4(snow*(.46+.54*smoothstep(-.021,.076,p.y)),1.);
       }`
   });
-  const snow=new T.Mesh(g, material);
+  const snow = new T.Mesh(g, material);
   track.add(snow);
-  return (distance, wolf)=>{
-    snow.visible=distance<11;
-    if(!snow.visible) {
+  return (distance, wolf) => {
+    snow.visible = distance < 11;
+    if (!snow.visible) {
       return;
     }
-    wolf.limbs.forEach(({foot}, i)=>{
+    wolf.limbs.forEach(({foot}, i) => {
       feet[i].set(.085, 0, 0).applyMatrix4(foot.matrixWorld);
     });
   };
@@ -110,13 +112,13 @@ export function drift(track, maps, sun, light) {
 // Draw the prints as small transparent patches instead of shading every pixel
 // of the lake for every contact. Age and position use the simulation clock.
 export function pressureMarks(route, wolf, low) {
-  const count=low?10:22;
-  const geometry=new T.PlaneGeometry(.96, .96).rotateX(-Math.PI/2);
-  const ages=new T.InstancedBufferAttribute(new Float32Array(count), 1);
+  const count = low ? 10 : 22;
+  const geometry = new T.PlaneGeometry(.96, .96).rotateX(-Math.PI / 2);
+  const ages = new T.InstancedBufferAttribute(new Float32Array(count), 1);
   geometry.setAttribute('age', ages);
-  const material=new T.ShaderMaterial({
-    transparent:true, depthWrite:false, polygonOffset:true, polygonOffsetFactor:-1,
-    vertexShader:`
+  const material = new T.ShaderMaterial({
+    transparent: true, depthWrite: false, polygonOffset: true, polygonOffsetFactor: -1,
+    vertexShader: `
       attribute float age;
       varying float t;
       varying vec2 st;
@@ -124,7 +126,7 @@ export function pressureMarks(route, wolf, low) {
         st=uv-.5;t=age;
         gl_Position=projectionMatrix*modelViewMatrix*instanceMatrix*vec4(position,1.);
       }`,
-    fragmentShader:`
+    fragmentShader: `
       varying float t;
       varying vec2 st;
       void main(){
@@ -152,41 +154,44 @@ export function pressureMarks(route, wolf, low) {
           f*min(.89,pressure*.76+frost+light*(.34+.45*exp(-t*8.))));
       }`
   });
-  const marks=new T.InstancedMesh(geometry, material, count);
-  marks.frustumCulled=false;
+  const marks = new T.InstancedMesh(geometry, material, count);
+  marks.frustumCulled = false;
   route.add(marks);
-  const records=new Map(), point=new T.Vector3(), m=new T.Object3D();
-  let cursor=0, last=0;
-  const trail=[];
-  return run=>{
-    if(run.time<=0||run.time<last) {
+  const records = new Map();
+  const point = new T.Vector3();
+  const m = new T.Object3D();
+  let cursor = 0;
+  let last = 0;
+  const trail = [];
+  return run => {
+    if (run.time <= 0 || run.time < last) {
       records.clear();
-      trail.length=0;
-      cursor=0;
+      trail.length = 0;
+      cursor = 0;
     }
-    last=run.time;
-    for(const leg of wolf.limbs) {
-      if(!leg.planted||leg.lock===records.get(leg)) {
+    last = run.time;
+    for (const leg of wolf.limbs) {
+      if (!leg.planted || leg.lock === records.get(leg)) {
         continue;
       }
       point.set(.089, 0, 0);
       leg.foot.localToWorld(point);
       records.set(leg, leg.lock);
-      trail[cursor++%count]={time:last, x:point.x, z:point.z, heading:wolf.root.rotation.y-Math.PI/2};
+      trail[cursor++ % count] = {time: last, x: point.x, z: point.z, heading: wolf.root.rotation.y - Math.PI / 2};
     }
-    marks.count=0;
-    for(const step of trail) {
-      const age=last-step.time;
-      if(age>1.8) {
+    marks.count = 0;
+    for (const step of trail) {
+      const age = last - step.time;
+      if (age > 1.8) {
         continue;
       }
-      m.position.set(step.x, .004, step.z+age*10);
-      m.rotation.y=step.heading;
+      m.position.set(step.x, .004, step.z + age * 10);
+      m.rotation.y = step.heading;
       m.updateMatrix();
       ages.setX(marks.count, age);
       marks.setMatrixAt(marks.count++, m.matrix);
     }
-    ages.needsUpdate=marks.instanceMatrix.needsUpdate=true;
+    ages.needsUpdate = marks.instanceMatrix.needsUpdate = true;
   };
 }
 
@@ -194,16 +199,16 @@ export function pressureMarks(route, wolf, low) {
 // sample looks through the side of each piece toward the water.
 export function fractureGlass(maps) {
   return new T.ShaderMaterial({
-    transparent:true, depthWrite:false, side:T.DoubleSide,
-    uniforms:{horizon:{value:maps.horizon}, grains:{value:maps.inclusions}},
-    vertexShader:`
+    transparent: true, depthWrite: false, side: T.DoubleSide,
+    uniforms: {horizon: {value: maps.horizon}, grains: {value: maps.inclusions}},
+    vertexShader: `
       varying vec3 p,local;
       void main(){
         local=position;
         p=(modelMatrix*instanceMatrix*vec4(position,1.)).xyz;
         gl_Position=projectionMatrix*viewMatrix*vec4(p,1.);
       }`,
-    fragmentShader:`
+    fragmentShader: `
       ${environment}
       uniform sampler2D grains;
       varying vec3 p,local;
@@ -225,16 +230,16 @@ export function fractureGlass(maps) {
 // target now contains a live view of the rig from below. Refract this view
 // through the ceiling of the lake, then scatter the light in the water.
 export function underside(route, uniforms) {
-  const pane=new T.Mesh(new T.PlaneGeometry(140, 140).rotateX(-Math.PI/2),
+  const pane = new T.Mesh(new T.PlaneGeometry(140, 140).rotateX(-Math.PI / 2),
     new T.ShaderMaterial({
-      side:T.BackSide, uniforms,
-      vertexShader:`
+      side: T.BackSide, uniforms,
+      vertexShader: `
         varying vec3 p;
         void main(){
           p=(modelMatrix*vec4(position,1.)).xyz;
           gl_Position=projectionMatrix*viewMatrix*vec4(p,1.);
         }`,
-      fragmentShader:`
+      fragmentShader: `
         uniform sampler2D mirror,inclusions,lake;
         uniform vec2 resolution;
         uniform float distanceRun;
@@ -262,31 +267,33 @@ export function underside(route, uniforms) {
           gl_FragColor=vec4(water,1.);
         }`
     }));
-  pane.visible=false;
+  pane.visible = false;
   route.add(pane);
   return pane;
 }
 // Water forced up by the separating ice. Each jet divides into beads that
 // follow ballistic arcs and stretch along their instantaneous velocity.
 export function spray(split, low) {
-  let state=107;
-  const random=()=>((state=state*16807%2147483647)/2147483647);
-  const beads=[];
-  for(let i=0; i<74; i++) {
-    const x=(random()-.5)*14;
-    const start=.592+.54*random(), speed=3.6+random()*2.25;
-    const lateral=(random()-.5)*3, forward=-1.4+3*random();
-    const z=-.88-random()*4.7;
-    for(let k=0; k<(low?9:42); k++) {
-      const spread=random()**2;
-      beads.push({x, z, start:start+.108*random(), v:speed*(.66+.37*random()),
-        dx:lateral+spread*(random()-.5)*3.1, dz:forward+spread*(random()-.5)*1.61,
-        size:.0014+random()**4*.012});
+  let state = 107;
+  const random = () => ((state = state * 16807 % 2147483647) / 2147483647);
+  const beads = [];
+  for (let i = 0; i < 74; i++) {
+    const x = (random() - .5) * 14;
+    const start = .592 + .54 * random();
+    const speed = 3.6 + random() * 2.25;
+    const lateral = (random() - .5) * 3;
+    const forward = -1.4 + 3 * random();
+    const z = -.88 - random() * 4.7;
+    for (let k = 0; k < (low ? 9 : 42); k++) {
+      const spread = random() ** 2;
+      beads.push({x, z, start: start + .108 * random(), v: speed * (.66 + .37 * random()),
+        dx: lateral + spread * (random() - .5) * 3.1, dz: forward + spread * (random() - .5) * 1.61,
+        size: .0014 + random() ** 4 * .012});
     }
   }
-  const material=new T.ShaderMaterial({
-    transparent:true, depthWrite:false, blending:T.AdditiveBlending,
-    vertexShader:`
+  const material = new T.ShaderMaterial({
+    transparent: true, depthWrite: false, blending: T.AdditiveBlending,
+    vertexShader: `
       varying vec3 n,v;
       void main(){
         vec4 pos=modelMatrix*instanceMatrix*vec4(position,1.);
@@ -294,7 +301,7 @@ export function spray(split, low) {
         n=normalize(mat3(instanceMatrix)*normal);
         gl_Position=projectionMatrix*viewMatrix*pos;
       }`,
-    fragmentShader:`
+    fragmentShader: `
       varying vec3 n,v;
       void main(){
         vec3 eye=normalize(v);
@@ -303,27 +310,29 @@ export function spray(split, low) {
         gl_FragColor=vec4(vec3(.47,.79,.94),.23+.42*rim+.65*pow(shine,7.));
       }`
   });
-  const drops=new T.InstancedMesh(new T.IcosahedronGeometry(1), material, beads.length);
-  drops.frustumCulled=false;
+  const drops = new T.InstancedMesh(new T.IcosahedronGeometry(1), material, beads.length);
+  drops.frustumCulled = false;
   split.add(drops);
-  const m=new T.Object3D(), axis=new T.Vector3(0, 1, 0), velocity=axis.clone();
-  return t=>{
-    drops.count=0;
-    for(const bead of beads) {
-      const {x, z, start, v, dx, dz, size}=bead;
-      const u=t-start;
-      const y=-.55+v*u-4.905*u*u;
-      const depth=z+dz*u;
-      if(u<0||y<-.59||depth>0||depth< -6.15) {
+  const m = new T.Object3D();
+  const axis = new T.Vector3(0, 1, 0);
+  const velocity = axis.clone();
+  return t => {
+    drops.count = 0;
+    for (const bead of beads) {
+      const {x, z, start, v, dx, dz, size} = bead;
+      const u = t - start;
+      const y = -.55 + v * u - 4.905 * u * u;
+      const depth = z + dz * u;
+      if (u < 0 || y < -.59 || depth > 0 || depth < -6.15) {
         continue;
       }
-      m.position.set(x+dx*u, y, depth);
-      velocity.set(dx, v-9.81*u, dz);
-      m.scale.set(size, size*(1+velocity.length()*.58), size);
+      m.position.set(x + dx * u, y, depth);
+      velocity.set(dx, v - 9.81 * u, dz);
+      m.scale.set(size, size * (1 + velocity.length() * .58), size);
       m.quaternion.setFromUnitVectors(axis, velocity.normalize());
       m.updateMatrix();
       drops.setMatrixAt(drops.count++, m.matrix);
     }
-    drops.instanceMatrix.needsUpdate=true;
+    drops.instanceMatrix.needsUpdate = true;
   };
 }

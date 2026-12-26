@@ -1,6 +1,7 @@
 // Ported from OLD tests/realism.test.js: kept the opening frame, the closed skin, the ribs and snow displacement, the loaded
 // foreleg and tail, the impact powder and the pack shadows; a plain run drives the unchanged racePose; the race-pose assertions of
 // OLD are dropped (D-51); bank geometry waits for M3a.
+// Rigs: every case poses a rig and attaches a pelt to it, so each builds its own (tests/fixture-rig.js is for read-only cases).
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import {Group, PerspectiveCamera, Raycaster, Vector3} from '../site/vendor/three.module.min.js';
@@ -21,7 +22,7 @@ test('the opening frames the eye, the nostrils are recessed and the jaws meet un
     const rig = createWolf(false, true), pelt = winterWolf(rig, {}, light);
     const head = pelt.skin.find(m => m.parent === rig.head);
     const jaw = pelt.skin.find(m => m.parent === rig.jaw);
-    const camera = new PerspectiveCamera(45, 16/9, .023, 150);
+    const camera = new PerspectiveCamera(45, 16 / 9, .023, 150);
     const pose = t => {
       rig.pose(t, 0, 0, 0, t);
       pelt.show(t, 0);
@@ -42,15 +43,15 @@ test('the opening frames the eye, the nostrils are recessed and the jaws meet un
     // nose leather (6). Pale fur used to protrude through the recess.
     const nose = (y, z) => hit(head, new Vector3(1, y, z), new Vector3(-1, 0, 0), 6).x;
     for (const s of [-1, 1]) {
-      assert.ok(nose(-.16, .025*s) - nose(-.16, .069*s) > .018);
-      nose(-.192, .085*s);
+      assert.ok(nose(-.16, .025 * s) - nose(-.16, .069 * s) > .018);
+      nose(-.192, .085 * s);
     }
     for (const {focus, s} of rig.eyes) {
       const {x, y} = focus.position;
       const eye = hit(head, new Vector3(x, y, s), new Vector3(0, 0, -s));
       assert.ok(eye.distanceTo(focus.position) < .018);
     }
-    for (const aspect of [16/9, 390/844]) {
+    for (const aspect of [16 / 9, 390 / 844]) {
       camera.aspect = aspect;
       openingShot(rig, camera, .45);
       camera.updateProjectionMatrix();

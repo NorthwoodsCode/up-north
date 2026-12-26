@@ -1,19 +1,20 @@
-// New test for the exported wolf (D-50): both GLBs decode to 41 parts that match the rig and OLD's per-part hashes,
-// and a re-export equals the golden. tests/golden/wolf-parts.json was recorded from OLD's rig, exported by OLD's
-// exporter and decoded by model.js, before the port.
+// New test for the exported wolf (D-50): both GLBs decode to 41 parts that match the rig and OLD's per-part hashes, and a re-export
+// equals the golden. tests/golden/wolf-parts.json was recorded from OLD's rig, exported by OLD's exporter and decoded by model.js,
+// before the port. Rigs: the name and node-name cases only traverse, so they share tests/fixture-rig.js; the case that hands the rig
+// a decoded model builds its own. The loader cases stub fetch: the shipped files, an uncompressed body and a 503, the last two on
+// fresh module instances so the loader's cache starts empty.
 import { test, before } from 'node:test';
 import assert from 'node:assert/strict';
 import fs from 'node:fs';
 import zlib from 'node:zlib';
 import crypto from 'node:crypto';
-import { createWolf } from '../site/render/wolf/wolf.js';
-import { decodeModel } from '../site/render/wolf/model.js';
+import { decodeModel, loadModel } from '../site/render/wolf/model.js';
 import { buildGlb } from '../tools/export-wolf.mjs';
+import { fullRig, liteRig, freshRig } from './fixture-rig.js';
 
 const assetPath = (name) => new URL(`../site/assets/${name}.glb.gz`, import.meta.url);
 const oldParts = JSON.parse(fs.readFileSync(new URL('./golden/wolf-parts.json', import.meta.url), 'utf8'));
 const golden = JSON.parse(fs.readFileSync(new URL('./golden/wolf.json', import.meta.url), 'utf8'));
-const sculpt = JSON.parse(zlib.gunzipSync(fs.readFileSync(new URL('../art/sculpt.json.gz', import.meta.url))));
 const NAMES = ['timber', 'timber-lite'];
 const files = {};
 
@@ -45,7 +46,7 @@ before(() => {
 
 test('both GLBs decode to 41 parts named like the rig meshes, and the rig accepts the model', () => {
   const rigNames = [];
-  createWolf(true, false, null, sculpt).root.traverse((object) => {
+  fullRig().root.traverse((object) => {
     if (object.isMesh) {
       rigNames.push(object.name.replace(/ shell$/, ''));
     }
@@ -55,7 +56,7 @@ test('both GLBs decode to 41 parts named like the rig meshes, and the rig accept
     const { model } = files[name];
     assert.equal(model.size, 41, name);
     assert.deepEqual([...model.keys()].sort(), [...rigNames].sort(), name);
-    const rig = createWolf(true, name === 'timber-lite', model);
+    const rig = freshRig(true, name === 'timber-lite', model);
     assert.equal(rig.pins.length, 7, name);
   }
 });
@@ -68,7 +69,7 @@ function glbNodeNames(bytes) {
 
 function rigNodeNames(lite) {
   const names = [];
-  createWolf(true, lite, null, sculpt).root.traverse((object) => {
+  (lite ? liteRig() : fullRig()).root.traverse((object) => {
     if (object.isGroup || object.isMesh) {
       names.push(object.name);
     }
@@ -117,4 +118,63 @@ test('the lite file is smaller than the full one and both fit the size budgets',
     }
   }
   assert.ok(total <= 12 * 1024 * 1024, `site/assets totals ${total} bytes`);
+});
+
+test('loadModel fetches the gzipped GLB for each build, detects the gzip header and decodes 41 parts', async () => {
+  assert.equal(typeof DecompressionStream, 'function');
+  const realFetch = globalThis.fetch;
+  const requested = [];
+  globalThis.fetch = async (url) => {
+    requested.push(String(url));
+    const bytes = fs.readFileSync(new URL(url));
+    return new Response(bytes);
+  };
+  try {
+    const full = await loadModel(false);
+    const lite = await loadModel(true);
+    assert.equal(full.size, 41);
+    assert.equal(lite.size, 41);
+  } finally {
+    globalThis.fetch = realFetch;
+  }
+  assert.equal(requested.length, 2);
+  assert.ok(requested[0].endsWith('/site/assets/timber.glb.gz'), requested[0]);
+  assert.ok(requested[1].endsWith('/site/assets/timber-lite.glb.gz'), requested[1]);
+});
+
+// A query on the import URL gives a fresh module instance, so these cases start with an empty loadModel cache.
+async function freshLoadModel(tag) {
+  const module = await import(new URL('../site/render/wolf/model.js?' + tag, import.meta.url));
+  return module.loadModel;
+}
+
+test('loadModel takes the plain-GLB branch for an uncompressed response', async () => {
+  const load = await freshLoadModel('plain');
+  const realFetch = globalThis.fetch;
+  globalThis.fetch = async () => new Response(files.timber.bytes);
+  try {
+    assert.equal((await load(false)).size, 41);
+  } finally {
+    globalThis.fetch = realFetch;
+  }
+});
+
+test('loadModel resolves null with one warning when the asset is unavailable, and the next call fetches again', async () => {
+  const load = await freshLoadModel('unavailable');
+  const realFetch = globalThis.fetch;
+  const realWarn = console.warn;
+  const warnings = [];
+  globalThis.fetch = async () => new Response(null, { status: 503 });
+  console.warn = (...parts) => warnings.push(parts);
+  try {
+    assert.equal(await load(true), null);
+    assert.equal(warnings.length, 1);
+    assert.equal(warnings[0][0], 'Building the mechanical rig locally.');
+    assert.match(String(warnings[0][1]), /Unavailable model 503/);
+    globalThis.fetch = async () => new Response(files['timber-lite'].bytes);
+    assert.equal((await load(true)).size, 41);
+  } finally {
+    globalThis.fetch = realFetch;
+    console.warn = realWarn;
+  }
 });

@@ -2,7 +2,7 @@
 
 // The same distant radiance field is used by the sky and the metal. The
 // treeline in the panorama is 17% from the bottom (WebGL UV convention).
-export const environment=`
+export const environment = `
   uniform sampler2D horizon;
   vec3 mountains(vec3 ray,float blur){
     vec2 st=vec2(.53+atan(ray.x,-ray.z)/2.12,.178+asin(clamp(ray.y,-1.,1.))*1.18);

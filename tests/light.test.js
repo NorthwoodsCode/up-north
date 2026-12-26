@@ -4,7 +4,7 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import fs from 'node:fs';
 import * as T from '../site/vendor/three.module.min.js';
-import {conditions, cycle} from '../site/sim/winter.js';
+import {conditions, cycle, firstLight} from '../site/sim/winter.js';
 import {shadowRay} from '../site/render/winter-light.js';
 import {applyLight, shadowRayFor, skyAt} from '../site/render/light.js';
 import {shadowUniforms} from '../site/render/optics.js';
@@ -50,6 +50,23 @@ test('shadowRay over the 4320-minute cycle is finite, bounded and continuous', (
 test('shadowRayFor reads the state sky', () => {
   const s = {sky: skyAt(330)};
   assert.deepEqual(shadowRayFor(s), shadowRay(conditions(330)));
+});
+
+test('a state without s.sky gets the sky for its minutes (or first light) in shadowRayFor and applyLight', () => {
+  for (const s of [{minutes: 330, time: 3}, {time: 3}]) {
+    const sky = skyAt(s.minutes ?? firstLight);
+    assert.deepEqual(shadowRayFor(s), shadowRay(sky));
+    for (const reduce of [false, true]) {
+      const bare = liftedUniforms();
+      const full = liftedUniforms();
+      applyLight(bare, s, reduce);
+      applyLight(full, {sky, time: s.time}, reduce);
+      for (const name of ['climate', 'sunRay', 'weather']) {
+        assert.deepEqual(bare[name].value.toArray(), full[name].value.toArray(), name);
+      }
+      assert.equal(bare.aurora.value, full.aurora.value);
+    }
+  }
 });
 
 test('the ray points where OLD pointed (minute 330 and 11 others)', () => {

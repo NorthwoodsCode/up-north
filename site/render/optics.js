@@ -5,7 +5,7 @@ import {woodsLight, mistVolume} from './moonlight.js';
 import {shadowRay} from './winter-light.js';
 import * as T from '../vendor/three.module.min.js';
 
-export const shade=`
+export const shade = `
   uniform sampler2D shadowDepth;
   uniform mat4 sunMatrix;
   uniform float texel;
@@ -22,35 +22,36 @@ export const shade=`
   }`;
 
 export function shadowUniforms() {
-  return {sunMatrix:{value:new T.Matrix4()}, texel:{value:0}, shadowDepth:{value:null}};
+  return {sunMatrix: {value: new T.Matrix4()}, texel: {value: 0}, shadowDepth: {value: null}};
 }
 
-function target(hdr=false) {
-  return new T.WebGLRenderTarget(1, 1, {depthTexture:new T.DepthTexture(1, 1), type:hdr?T.HalfFloatType:T.UnsignedByteType});
+function target(hdr = false) {
+  return new T.WebGLRenderTarget(1, 1, {depthTexture: new T.DepthTexture(1, 1), type: hdr ? T.HalfFloatType : T.UnsignedByteType});
 }
 
 // The shadow pass follows the rig, independent of the chase camera. The
 // orthographic bounds stay small enough to resolve gaps between the plates.
 export function optics(renderer, scene, quality) {
-  const light=new T.OrthographicCamera(-3.4, 3.4, 3.4, -3.4, .1, 16);
+  const light = new T.OrthographicCamera(-3.4, 3.4, 3.4, -3.4, .1, 16);
   // Preserve peak intensity until after bloom. Keep an 8-bit path for
   // devices that cannot render a floating-point color attachment.
-  const hdr=renderer.extensions.has('EXT_color_buffer_float');
-  const shadow=target(), frame=target(hdr);
-  const depth=new T.MeshBasicMaterial({colorWrite:false});
-  const lighting=woodsLight();
-  const sun={...shadowUniforms(), ...lighting.uniforms};
-  const screen=new T.OrthographicCamera(-1, 1, 1, -1, 0, 1);
-  const mist=mistVolume(renderer, screen, frame, lighting.uniforms, quality);
-  const uniforms={aerial:{value:mist.texture}, extent:{value:new T.Vector2()}, occlusion:{value:0},
-    worldFromEye:{value:new T.Matrix3()}, air:{value:0}, farPlane:{value:150}, image:{value:frame.texture},
-    range:{value:frame.depthTexture}, pixel:{value:new T.Vector2()}, focus:{value:0}, vision:{value:0}};
-  const pass=new T.Mesh(new T.PlaneGeometry(2, 2), new T.ShaderMaterial({
-    uniforms, depthWrite:false, depthTest:false,
-    vertexShader:`
+  const hdr = renderer.extensions.has('EXT_color_buffer_float');
+  const shadow = target();
+  const frame = target(hdr);
+  const depth = new T.MeshBasicMaterial({colorWrite: false});
+  const lighting = woodsLight();
+  const sun = {...shadowUniforms(), ...lighting.uniforms};
+  const screen = new T.OrthographicCamera(-1, 1, 1, -1, 0, 1);
+  const mist = mistVolume(renderer, screen, frame, lighting.uniforms, quality);
+  const uniforms = {aerial: {value: mist.texture}, extent: {value: new T.Vector2()}, occlusion: {value: 0},
+    worldFromEye: {value: new T.Matrix3()}, air: {value: 0}, farPlane: {value: 150}, image: {value: frame.texture},
+    range: {value: frame.depthTexture}, pixel: {value: new T.Vector2()}, focus: {value: 0}, vision: {value: 0}};
+  const pass = new T.Mesh(new T.PlaneGeometry(2, 2), new T.ShaderMaterial({
+    uniforms, depthWrite: false, depthTest: false,
+    vertexShader: `
       varying vec2 st;
       void main(){st=uv;gl_Position=vec4(position.xy,0.,1.);}`,
-    fragmentShader:`
+    fragmentShader: `
       uniform sampler2D image,range,aerial;
       uniform vec2 pixel,extent;
       uniform mat3 worldFromEye;
@@ -121,59 +122,60 @@ export function optics(renderer, scene, quality) {
         gl_FragColor=vec4(color*(1.-.46*dot(st-.5,st-.5)),1.);
       }`
   }));
-  pass.frustumCulled=false;
+  pass.frustumCulled = false;
   return {
     sun, lighting,
-    shadow(route, grid, x, y=0, z=0, sky=null) {
-      const size=[0, 0, 512, 768, 1024, 1536][quality.tier];
-      sun.texel.value=size?1/size:0;
-      if(!size) {
+    shadow(route, grid, x, y = 0, z = 0, sky = null) {
+      const size = [0, 0, 512, 768, 1024, 1536][quality.tier];
+      sun.texel.value = size ? 1 / size : 0;
+      if (!size) {
         return;
       }
       shadow.setSize(size, size);
-      if(sky!=null) {
-        const ray=shadowRay(sky);
+      if (sky != null) {
+        const ray = shadowRay(sky);
         light.position.set(ray.x, 1, ray.z).setLength(8);
-        light.position.x+=x;
-        light.position.y+=y+1;
-        light.position.z+=z;
+        light.position.x += x;
+        light.position.y += y + 1;
+        light.position.z += z;
       } else {
-        light.position.set(x+3.9, y+6.3, z-4.1);
+        light.position.set(x + 3.9, y + 6.3, z - 4.1);
       }
-      light.lookAt(x, y+1, z);
+      light.lookAt(x, y + 1, z);
       light.updateMatrixWorld();
       sun.sunMatrix.value.multiplyMatrices(light.projectionMatrix, light.matrixWorldInverse);
-      const visible=route.visible, lines=grid.visible;
-      route.visible=grid.visible=false;
-      scene.overrideMaterial=depth;
+      const visible = route.visible;
+      const lines = grid.visible;
+      route.visible = grid.visible = false;
+      scene.overrideMaterial = depth;
       renderer.setRenderTarget(shadow);
       renderer.render(scene, light);
       renderer.setRenderTarget(null);
-      scene.overrideMaterial=null;
-      route.visible=visible;
-      grid.visible=lines;
-      sun.shadowDepth.value=shadow.depthTexture;
+      scene.overrideMaterial = null;
+      route.visible = visible;
+      grid.visible = lines;
+      sun.shadowDepth.value = shadow.depthTexture;
     },
-    draw(camera, focus, vision, air=true) {
-      if(quality.tier<3&&!vision) {
+    draw(camera, focus, vision, air = true) {
+      if (quality.tier < 3 && !vision) {
         renderer.render(scene, camera);
         return;
       }
-      const {width, height}=renderer.domElement;
+      const {width, height} = renderer.domElement;
       frame.setSize(width, height);
-      uniforms.pixel.value.set(1/width, 1/height);
-      uniforms.farPlane.value=camera.far;
-      const vertical=2*Math.tan(camera.fov*Math.PI/360);
-      uniforms.extent.value.set(vertical*camera.aspect, vertical);
+      uniforms.pixel.value.set(1 / width, 1 / height);
+      uniforms.farPlane.value = camera.far;
+      const vertical = 2 * Math.tan(camera.fov * Math.PI / 360);
+      uniforms.extent.value.set(vertical * camera.aspect, vertical);
       uniforms.worldFromEye.value.setFromMatrix4(camera.matrixWorld);
-      uniforms.occlusion.value=quality.tier<3?0:quality.tier===3?8:12;
-      const scatter=air&&quality.tier>=3&&camera.position.y>=0;
-      uniforms.air.value=scatter?1:0;
-      uniforms.focus.value=focus;
-      uniforms.vision.value=vision?1:0;
+      uniforms.occlusion.value = quality.tier < 3 ? 0 : quality.tier === 3 ? 8 : 12;
+      const scatter = air && quality.tier >= 3 && camera.position.y >= 0;
+      uniforms.air.value = scatter ? 1 : 0;
+      uniforms.focus.value = focus;
+      uniforms.vision.value = vision ? 1 : 0;
       renderer.setRenderTarget(frame);
       renderer.render(scene, camera);
-      if(scatter) {
+      if (scatter) {
         mist.render(camera, uniforms.extent.value);
       }
       renderer.setRenderTarget(null);

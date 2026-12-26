@@ -3,7 +3,7 @@
 
 // Shared by near and distant terrain, sky, animals and downtown. The four
 // channels are daylight, twilight, snowfall and squall strength.
-export const winterLight=`
+export const winterLight = `
   #ifndef WINTER_LIGHT
   #define WINTER_LIGHT
   uniform vec4 climate;
@@ -31,26 +31,27 @@ export const winterLight=`
 `;
 
 export function illuminate(uniforms, s, reduce) {
-  const {day, gold, snow, storm, aurora, sunX, sunY, sunZ}=s.sky;
+  const {day, gold, snow, storm, aurora, sunX, sunY, sunZ} = s.sky;
   uniforms.climate.value.set(day, gold, snow, storm);
-  uniforms.aurora.value=aurora;
+  uniforms.aurora.value = aurora;
   uniforms.sunRay.value.set(sunX, sunY, sunZ).normalize();
-  uniforms.weather.value.set(reduce?0:s.time, reduce?0:.52+.22*Math.sin(s.time*.14)+.48*snow+1.02*storm);
+  uniforms.weather.value.set(reduce ? 0 : s.time, reduce ? 0 : .52 + .22 * Math.sin(s.time * .14) + .48 * snow + 1.02 * storm);
 }
 
 // Keep the projected canopy and the moving wolf's shadow aligned. The
 // minimum elevation caps shadow length at very low solar angles.
 export function shadowRay(sky) {
-  const {day, sunX, sunY, sunZ}=sky;
-  const t=Math.min(1, day/.38), d=t*t*(3-2*t);
-  const size=Math.hypot(sunX, sunY, sunZ);
-  const y=Math.max(.31, .314*(1-d)+sunY*d/size);
-  return {x:(.47*(1-d)+sunX*d/size)/y, z:(-.87*(1-d)+sunZ*d/size)/y};
+  const {day, sunX, sunY, sunZ} = sky;
+  const t = Math.min(1, day / .38);
+  const d = t * t * (3 - 2 * t);
+  const size = Math.hypot(sunX, sunY, sunZ);
+  const y = Math.max(.31, .314 * (1 - d) + sunY * d / size);
+  return {x: (.47 * (1 - d) + sunX * d / size) / y, z: (-.87 * (1 - d) + sunZ * d / size) / y};
 }
 
 // Wausau's sky is also drawn in the lake's reflection camera. Use world
 // directions so a camera turn never moves the sun, moon or aurora.
-export const winterSkyLight=`
+export const winterSkyLight = `
   vec3 winterClouds(vec3 ray,vec3 sky,sampler2D clouds,float t){
     float a=atan(ray.x,-ray.z);
     float v=ray.y;

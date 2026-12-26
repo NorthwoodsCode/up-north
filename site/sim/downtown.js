@@ -1,19 +1,19 @@
 // Ported from OLD site/lib/downtown.js: the downtown street plan, lots, signs, square fixtures and lamps; the car tour route is cut.
 import {city} from '../content/geography.js';
 
-const third=city.x-26;
-const fourth=city.x+26;
-const mill=city.z-26;
-const jefferson=city.z+26;
-export const squareHalf=20;
-export const westSpans=[
-  {x:70, z:jefferson, name:'Washington Street bridge'},
-  {x:40, z:mill, name:'Mill Street bridge'}
+const third = city.x - 26;
+const fourth = city.x + 26;
+const mill = city.z - 26;
+const jefferson = city.z + 26;
+export const squareHalf = 20;
+export const westSpans = [
+  {x: 70, z: jefferson, name: 'Washington Street bridge'},
+  {x: 40, z: mill, name: 'Mill Street bridge'}
 ];
 function street(name, x, z, endX, endZ) {
-  return {name, x:(x+endX)/2, z:(z+endZ)/2, w:Math.abs(endX-x)/2, d:Math.abs(endZ-z)/2};
+  return {name, x: (x + endX) / 2, z: (z + endZ) / 2, w: Math.abs(endX - x) / 2, d: Math.abs(endZ - z) / 2};
 }
-export const cityStreets=[
+export const cityStreets = [
   street('Stewart Avenue', -79, -338, 0, -338),
   street('First Avenue', 0, mill, 0, jefferson),
   street('Mill Street', 0, mill, 232, mill),
@@ -25,14 +25,14 @@ export const cityStreets=[
   street('Third Street', third, -380, third, -278),
   street('Fourth Street', fourth, -380, fourth, -278)
 ];
-export function streetAt(x, z, half=4) {
-  if(x< -85||x>238||z< -386||z> -272)return;
-  return cityStreets.find(p=>Math.abs(x-p.x)<=p.w+half&&Math.abs(z-p.z)<=p.d+half);
+export function streetAt(x, z, half = 4) {
+  if (x < -85 || x > 238 || z < -386 || z > -272) return;
+  return cityStreets.find(p => Math.abs(x - p.x) <= p.w + half && Math.abs(z - p.z) <= p.d + half);
 }
 
 // Wall extents, eave height, and optional named frontage. Separate thin
 // shop lots share party walls. The west bank is lower density.
-export const lots=[
+export const lots = [
   [68, 88, -379, -368, 43, 'dudley'],
   [94, 110, -378, -368, 9, 'clock'],
   [115, 130, -377, -368, 8, 'bakery'],
@@ -59,24 +59,24 @@ export const lots=[
   [-46, -38, -330, -315, 7],
   [9, 22, -346, -332, 6, 'west'],
   [10, 30, -327, -316, 8]
-].map(([left, right, top, bottom, h, lot])=>({
-  x:(left+right)/2, z:(top+bottom)/2, w:(right-left)/2, d:(bottom-top)/2, h, lot, high:lot==='dudley'
+].map(([left, right, top, bottom, h, lot]) => ({
+  x: (left + right) / 2, z: (top + bottom) / 2, w: (right - left) / 2, d: (bottom - top) / 2, h, lot, high: lot === 'dudley'
 }));
-export const stage={x:city.x, z:city.z+16, w:7, d:2.6, h:5.5, stage:true};
-export const squareTrees=[-17, 17].flatMap(dx=>[-16, 16].map(dz=>({
-  x:city.x+dx, z:city.z+dz, h:6, r:.65, squareTree:true
+export const stage = {x: city.x, z: city.z + 16, w: 7, d: 2.6, h: 5.5, stage: true};
+export const squareTrees = [-17, 17].flatMap(dx => [-16, 16].map(dz => ({
+  x: city.x + dx, z: city.z + dz, h: 6, r: .65, squareTree: true
 })));
-export const streetLamps=[
-  ...[78, 93, 112, 132, 160, 186, 217].map(x=>[x, mill+4.7]),
-  ...[110, 133, 164, 189, 213].map(x=>[x, jefferson+4.7]),
-  ...[third+4.6, fourth-4.6].flatMap(x=>[-352, -342, -330, -320].map(z=>[x, z])),
+export const streetLamps = [
+  ...[78, 93, 112, 132, 160, 186, 217].map(x => [x, mill + 4.7]),
+  ...[110, 133, 164, 189, 213].map(x => [x, jefferson + 4.7]),
+  ...[third + 4.6, fourth - 4.6].flatMap(x => [-352, -342, -330, -320].map(z => [x, z])),
   [-34, -343], [-12, -343], [5, -351], [5, -316]
-].map(([x, z])=>({x, z, h:4.6, r:.16}));
-export const signs=[
+].map(([x, z]) => ({x, z, h: 4.6, r: .16}));
+export const signs = [
   [-29, -333, 'STEWART AVE'], [-6, -343, '← MILL ST'], [9, -367, 'MILL ST'],
   [36, -315, 'WASHINGTON ST'], [94, -357, 'N 1ST ST'], [114, -357, 'N 2ND ST'],
   [145, -357, 'N 3RD ST'], [197, -357, 'N 4TH ST'], [145, -315, 'JEFFERSON ST'],
   [197, -315, 'JEFFERSON ST']
-].map(([x, z, text])=>({x, z, text, r:.12, h:3.3, streetSign:true}));
+].map(([x, z, text]) => ({x, z, text, r: .12, h: 3.3, streetSign: true}));
 
-export const stewart={x:-41, z:-337, name:'Stewart Avenue'};
+export const stewart = {x: -41, z: -337, name: 'Stewart Avenue'};

@@ -7,21 +7,21 @@ import {restingJaw, scanPlane} from './motion.js';
 import {anatomy} from './anatomy.js';
 import {shade} from '../optics.js';
 
-const V=(...a)=>new T.Vector3(...a);
-const {sin, cos, abs, PI}=Math;
-const smooth=T.MathUtils.smoothstep;
-const tau=2*PI;
+const V = (...a) => new T.Vector3(...a);
+const {sin, cos, abs, PI} = Math;
+const smooth = T.MathUtils.smoothstep;
+const tau = 2 * PI;
 
 // The winter coat shares every load-bearing joint with the inspection rig.
 // Its short undercoat follows the flow of the surface. Long guard hairs
 // grow out of that surface and comb back towards the tail or down the leg.
 function material(rig, sun, white, face) {
   return new T.ShaderMaterial({
-    uniforms:{...sun, scan:rig.finish.scan, grain:rig.finish.grain, snow:rig.finish.snow, awake:rig.power,
-      moisture:{value:0}, face:{value:face}, white:{value:white?1:0}, clock:{value:0}, breeze:{value:0},
-      expression:{value:new T.Vector2()}},
-    side:T.DoubleSide,
-    vertexShader:`
+    uniforms: {...sun, scan: rig.finish.scan, grain: rig.finish.grain, snow: rig.finish.snow, awake: rig.power,
+      moisture: {value: 0}, face: {value: face}, white: {value: white ? 1 : 0}, clock: {value: 0}, breeze: {value: 0},
+      expression: {value: new T.Vector2()}},
+    side: T.DoubleSide,
+    vertexShader: `
       #include <skinning_pars_vertex>
       attribute vec3 coat;
       varying vec3 N,P,C,local;
@@ -43,7 +43,7 @@ function material(rig, sun, white, face) {
         C=coat;st=uv;
         gl_Position=projectionMatrix*viewMatrix*vec4(P,1.);
       }`,
-    fragmentShader:`
+    fragmentShader: `
       ${shade}
       ${moonlight}
       varying vec3 N,P,C,local;
@@ -282,258 +282,284 @@ function material(rig, sun, white, face) {
 // Catmull-Rom profiles use [axis, height, vertical radius, width, offset].
 // For a leg the first two coordinates trade places.
 function sample(rows, t) {
-  const f=t*(rows.length-1), i=Math.floor(f), u=f-i;
-  const row=k=>rows[Math.max(0, Math.min(rows.length-1, k))];
-  return row(i).map((b, j)=>{
-    const a=row(i-1)[j], c=row(i+1)[j], d=row(i+2)[j];
-    return b+.5*u*(c-a+u*(2*a-5*b+4*c-d+u*(3*(b-c)+d-a)));
+  const f = t * (rows.length - 1);
+  const i = Math.floor(f);
+  const u = f - i;
+  const row = k => rows[Math.max(0, Math.min(rows.length - 1, k))];
+  return row(i).map((b, j) => {
+    const a = row(i - 1)[j];
+    const c = row(i + 1)[j];
+    const d = row(i + 2)[j];
+    return b + .5 * u * (c - a + u * (2 * a - 5 * b + 4 * c - d + u * (3 * (b - c) + d - a)));
   });
 }
 
-export function winterWolf(rig, sun, light=false, white=false, companion=false, face=null) {
+export function winterWolf(rig, sun, light = false, white = false, companion = false, face = null) {
   // The coat and the inspection model share pivots on either side of the scan.
-  rig.finish.clipScan.value=true;
-  const shell=[], skin=[], paint=material(rig, sun, white, face), random=seedStream(62291);
-  rig.root.traverse(o=>{
-    if(o.isMesh&&o.geometry.attributes.lamp) {
+  rig.finish.clipScan.value = true;
+  const shell = [];
+  const skin = [];
+  const paint = material(rig, sun, white, face);
+  const random = seedStream(62291);
+  rig.root.traverse(o => {
+    if (o.isMesh && o.geometry.attributes.lamp) {
       shell.push(o);
     }
   });
-  const batches=new Map();
-  let hairs=0;
+  const batches = new Map();
+  let hairs = 0;
   function batch(joint) {
-    if(!batches.has(joint)) {
-      batches.set(joint, {pos:[], norm:[], uv:[], coat:[], indices:[], chase:[]});
+    if (!batches.has(joint)) {
+      batches.set(joint, {pos: [], norm: [], uv: [], coat: [], indices: [], chase: []});
     }
     return batches.get(joint);
   }
-  function put(b, p, n, u, v, tone, kind=0, tip=0) {
-    if(!kind&&b.mask) {
-      kind=b.mask;
-      if(kind===3) {
-        [u, v]=faceUV(p);
+  function put(b, p, n, u, v, tone, kind = 0, tip = 0) {
+    if (!kind && b.mask) {
+      kind = b.mask;
+      if (kind === 3) {
+        [u, v] = faceUV(p);
       }
-      if(kind===4) {
-        u=865-770*p.x+175*abs(p.z);
-        v=757-570*p.y+75*abs(p.z);
+      if (kind === 4) {
+        u = 865 - 770 * p.x + 175 * abs(p.z);
+        v = 757 - 570 * p.y + 75 * abs(p.z);
       }
-      if(kind===5) {
-        u=823+b.side*p.z*756-188*p.x;
-        v=423-796*p.y+79*p.z*b.side;
+      if (kind === 5) {
+        u = 823 + b.side * p.z * 756 - 188 * p.x;
+        v = 423 - 796 * p.y + 79 * p.z * b.side;
       }
-      if(kind===7) {
-        u=1004-285*p.x+198*p.y;
-        v=863-421*p.y-113*p.x+93*abs(p.z);
+      if (kind === 7) {
+        u = 1004 - 285 * p.x + 198 * p.y;
+        v = 863 - 421 * p.y - 113 * p.x + 93 * abs(p.z);
       }
     }
     b.pos.push(p.x, p.y, p.z);
     b.norm.push(n.x, n.y, n.z);
     b.uv.push(u, v);
     b.coat.push(tone, kind, tip);
-    return b.pos.length/3-1;
+    return b.pos.length / 3 - 1;
   }
-  function shape(joint, rows, shade, {axis=false, fur=0, kind=0, density=1, tilt=0, fine=false, sculpt=null, detail=false}={}) {
-    const b=batch(joint), rings=(rows.length-1)*(fine||companion?1:detail?(light?3:5):light?2:3);
+  function shape(joint, rows, shade,
+    {axis = false, fur = 0, kind = 0, density = 1, tilt = 0, fine = false, sculpt = null, detail = false} = {}) {
+    const b = batch(joint);
+    const rings = (rows.length - 1) * (fine || companion ? 1 : detail ? (light ? 3 : 5) : light ? 2 : 3);
     // A ring through both eye centers keeps their color on the coarse
     // Canvas surface. The rest of the pack uses the usual 12-sided rings.
-    const coarse=b.mask===3&&!kind?40:kind===6?24:12;
-    const sides=fine?10:companion?coarse:kind===6?(light?48:88):
-    detail?(light?28:56):light?16:kind?20:28;
-    const samples=Array.from({length:rings+1}, (_, i)=>sample(rows, i/rings));
+    const coarse = b.mask === 3 && !kind ? 40 : kind === 6 ? 24 : 12;
+    const sides = fine ? 10 : companion ? coarse : kind === 6 ? (light ? 48 : 88) :
+    detail ? (light ? 28 : 56) : light ? 16 : kind ? 20 : 28;
+    const samples = Array.from({length: rings + 1}, (_, i) => sample(rows, i / rings));
     function point(k, a) {
-      const [x, y, h, w, z=0]=samples[k];
-      const p=V(x, y+Math.max(.001, h)*cos(a), z+Math.max(.001, w)*sin(a));
-      if(axis) {
+      const [x, y, h, w, z = 0] = samples[k];
+      const p = V(x, y + Math.max(.001, h) * cos(a), z + Math.max(.001, w) * sin(a));
+      if (axis) {
         p.set(p.y, p.x, p.z);
       }
-      return sculpt?sculpt(p, a):p;
+      return sculpt ? sculpt(p, a) : p;
     }
-    const start=b.pos.length/3;
-    for(let i=0; i<=rings; i++) {
-      for(let j=0; j<=sides; j++) {
-        const a=tau*j/sides, p=point(i, a);
-        const along=point(Math.min(rings, i+1), a).sub(point(Math.max(0, i-1), a));
-        const across=point(i, a+.01).sub(point(i, a-.01));
-        const n=across.cross(along).normalize().multiplyScalar(axis?-1:1);
-        const tone=typeof shade==='function'?shade(p, n, i/rings, a):shade;
-        const k=put(b, p, n, i/rings*abs(rows.at(-1)[0]-rows[0][0]), j/sides*2, tone, kind);
-        if(i&&j) {
-          const lo=k-sides-2, hi=k-sides-1;
-          if(axis) {
-            b.indices.push(lo, k-1, hi, hi, k-1, k);
+    const start = b.pos.length / 3;
+    for (let i = 0; i <= rings; i++) {
+      for (let j = 0; j <= sides; j++) {
+        const a = tau * j / sides;
+        const p = point(i, a);
+        const along = point(Math.min(rings, i + 1), a).sub(point(Math.max(0, i - 1), a));
+        const across = point(i, a + .01).sub(point(i, a - .01));
+        const n = across.cross(along).normalize().multiplyScalar(axis ? -1 : 1);
+        const tone = typeof shade === 'function' ? shade(p, n, i / rings, a) : shade;
+        const k = put(b, p, n, i / rings * abs(rows.at(-1)[0] - rows[0][0]), j / sides * 2, tone, kind);
+        if (i && j) {
+          const lo = k - sides - 2;
+          const hi = k - sides - 1;
+          if (axis) {
+            b.indices.push(lo, k - 1, hi, hi, k - 1, k);
           } else {
-            b.indices.push(lo, hi, k-1, hi, k, k-1);
+            b.indices.push(lo, hi, k - 1, hi, k, k - 1);
           }
         }
       }
     }
     // The chase camera sees each paw at only a few pixels. Reuse the
     // same vertices with a sparse grid, keeping whole rings at both ends.
-    if(!fine||b.paw) {
-      const step=fine?2:companion?1:detail?(light?3:5):light?2:3, around=2;
-      for(let i=0; i<rings; i+=step) {
-        for(let j=0; j<sides; j+=around) {
-          const lo=start+i*(sides+1)+j, hi=lo+around;
-          const next=lo+Math.min(step, rings-i)*(sides+1);
-          if(axis) {
-            b.chase.push(lo, next, hi, hi, next, next+around);
+    if (!fine || b.paw) {
+      const step = fine ? 2 : companion ? 1 : detail ? (light ? 3 : 5) : light ? 2 : 3;
+      const around = 2;
+      for (let i = 0; i < rings; i += step) {
+        for (let j = 0; j < sides; j += around) {
+          const lo = start + i * (sides + 1) + j;
+          const hi = lo + around;
+          const next = lo + Math.min(step, rings - i) * (sides + 1);
+          if (axis) {
+            b.chase.push(lo, next, hi, hi, next, next + around);
           } else {
-            b.chase.push(lo, hi, next, hi, next+around, next);
+            b.chase.push(lo, hi, next, hi, next + around, next);
           }
         }
       }
     }
-    if(!fur) {
+    if (!fur) {
       return;
     }
-    const at=(key, i)=>V().fromArray(b[key], 3*i);
+    const at = (key, i) => V().fromArray(b[key], 3 * i);
     // Distribute roots by area so the density doesn't bunch at the poles.
-    const count=(companion?110:light?460:2720)*density;
-    for(let i=0; i<rings; i++) {
-      for(let j=0; j<sides; j++) {
-        const k=start+i*(sides+1)+j;
-        const a=at('pos', k), dx=at('pos', k+sides+1).sub(a), dy=at('pos', k+1).sub(a);
-        const n=at('norm', k), dn=at('norm', k+sides+1).sub(n), dm=at('norm', k+1).sub(n);
-        const units=Math.floor(dx.clone().cross(dy).length()*count+random());
-        for(let h=0; h<units; h++) {
-          const u=random(), v=random(), tone=b.coat[k*3]*(1-u)+b.coat[(k+sides+1)*3]*u;
-          const root=a.clone().addScaledVector(dx, u).addScaledVector(dy, v);
-          const normal=n.clone().addScaledVector(dn, u).addScaledVector(dm, v).normalize();
-          const under=random()<.43;
-          const tuft=sin(root.y*39+root.z*23+3*sin(root.x*12));
-          const length=(under?.53:1)*(1+.18*tuft)*(typeof fur==='function'?fur(root, normal):fur)*(.42+.75*random());
-          if(length<=0) {
+    const count = (companion ? 110 : light ? 460 : 2720) * density;
+    for (let i = 0; i < rings; i++) {
+      for (let j = 0; j < sides; j++) {
+        const k = start + i * (sides + 1) + j;
+        const a = at('pos', k);
+        const dx = at('pos', k + sides + 1).sub(a);
+        const dy = at('pos', k + 1).sub(a);
+        const n = at('norm', k);
+        const dn = at('norm', k + sides + 1).sub(n);
+        const dm = at('norm', k + 1).sub(n);
+        const units = Math.floor(dx.clone().cross(dy).length() * count + random());
+        for (let h = 0; h < units; h++) {
+          const u = random();
+          const v = random();
+          const tone = b.coat[k * 3] * (1 - u) + b.coat[(k + sides + 1) * 3] * u;
+          const root = a.clone().addScaledVector(dx, u).addScaledVector(dy, v);
+          const normal = n.clone().addScaledVector(dn, u).addScaledVector(dm, v).normalize();
+          const under = random() < .43;
+          const tuft = sin(root.y * 39 + root.z * 23 + 3 * sin(root.x * 12));
+          const length = (under ? .53 : 1) * (1 + .18 * tuft) * (typeof fur === 'function' ? fur(root, normal) : fur)
+            * (.42 + .75 * random());
+          if (length <= 0) {
             continue;
           }
-          const vector=(axis?V(-.23, -1, 0):V(-1, tilt-.13, 0));
-          vector.addScaledVector(normal, -vector.dot(normal)+(under?.59:.26)+.21*random());
-          vector.z+=.18*(random()-.5)+.16*sin(root.y*24+root.z*19);
-          vector.y+=.13*tuft+.15*(random()-.5)+.118*cos(root.z*24+root.x*11);
+          const vector = (axis ? V(-.23, -1, 0) : V(-1, tilt - .13, 0));
+          vector.addScaledVector(normal, -vector.dot(normal) + (under ? .59 : .26) + .21 * random());
+          vector.z += .18 * (random() - .5) + .16 * sin(root.y * 24 + root.z * 19);
+          vector.y += .13 * tuft + .15 * (random() - .5) + .118 * cos(root.z * 24 + root.x * 11);
           vector.normalize();
-          const breadth=vector.clone().cross(normal).normalize();
-          const end=root.clone().addScaledVector(vector, length);
-          const w=(light?.0045:.00215)*(.46+random())*Math.min(1, length*25);
-          const mid=root.clone().lerp(end, .48).addScaledVector(normal, length*.098);
-          const color=tone+.23*(random()-.46)+.047*tuft;
-          const s=b.uv[k*2], t=b.uv[k*2+1]+v/sides;
+          const breadth = vector.clone().cross(normal).normalize();
+          const end = root.clone().addScaledVector(vector, length);
+          const w = (light ? .0045 : .00215) * (.46 + random()) * Math.min(1, length * 25);
+          const mid = root.clone().lerp(end, .48).addScaledVector(normal, length * .098);
+          const color = tone + .23 * (random() - .46) + .047 * tuft;
+          const s = b.uv[k * 2];
+          const t = b.uv[k * 2 + 1] + v / sides;
           root.addScaledVector(normal, -.003);
-          const id=put(b, root.clone().addScaledVector(breadth, w), normal, s, t, color*.79);
-          put(b, root.clone().addScaledVector(breadth, -w), normal, s, t, color*.79);
-          if(hairs%(light?4:6)===0) {
-            b.chase.push(id, id+1, id+(light?2:4));
+          const id = put(b, root.clone().addScaledVector(breadth, w), normal, s, t, color * .79);
+          put(b, root.clone().addScaledVector(breadth, -w), normal, s, t, color * .79);
+          if (hairs % (light ? 4 : 6) === 0) {
+            b.chase.push(id, id + 1, id + (light ? 2 : 4));
           }
-          if(!light) {
-            put(b, mid.clone().addScaledVector(breadth, w*.61), normal, s+.044, t, color, 0, .34);
-            put(b, mid.clone().addScaledVector(breadth, -w*.61), normal, s+.044, t, color, 0, .34);
-            b.indices.push(id, id+1, id+2, id+2, id+1, id+3);
+          if (!light) {
+            put(b, mid.clone().addScaledVector(breadth, w * .61), normal, s + .044, t, color, 0, .34);
+            put(b, mid.clone().addScaledVector(breadth, -w * .61), normal, s + .044, t, color, 0, .34);
+            b.indices.push(id, id + 1, id + 2, id + 2, id + 1, id + 3);
           }
-          const tip=put(b, end, normal, s+length, t, color+.066, 0, Math.min(1, length*4));
-          b.indices.push(tip-2, tip-1, tip);
+          const tip = put(b, end, normal, s + length, t, color + .066, 0, Math.min(1, length * 4));
+          b.indices.push(tip - 2, tip - 1, tip);
           hairs++;
         }
       }
     }
   }
-  function oval(joint, x, y, z, rx, ry, rz, tone, kind=1) {
-    const rows=Array.from({length:7}, (_, i)=>{
-      const angle=PI*i/6;
-      return [x-rx*cos(angle), y, ry*sin(angle), rz*sin(angle), z];
+  function oval(joint, x, y, z, rx, ry, rz, tone, kind = 1) {
+    const rows = Array.from({length: 7}, (_, i) => {
+      const angle = PI * i / 6;
+      return [x - rx * cos(angle), y, ry * sin(angle), rz * sin(angle), z];
     });
-    shape(joint, rows, tone, {kind, fine:true});
+    shape(joint, rows, tone, {kind, fine: true});
   }
   function whisker(joint, points, radius, tone) {
-    const b=batch(joint);
-    for(let j=0; j<points.length; j++) {
-      const p=points[j], w=radius*(1-j/points.length);
-      const id=put(b, p.clone().add(V(0, w, 0)), V(0, .8, .5), .1*j, 0, tone, 1);
-      put(b, p.clone().add(V(0, -w, 0)), V(0, .8, .5), .1*j, .05, tone, 1);
-      if(j) {
-        b.indices.push(id-2, id-1, id, id, id-1, id+1);
+    const b = batch(joint);
+    for (let j = 0; j < points.length; j++) {
+      const p = points[j];
+      const w = radius * (1 - j / points.length);
+      const id = put(b, p.clone().add(V(0, w, 0)), V(0, .8, .5), .1 * j, 0, tone, 1);
+      put(b, p.clone().add(V(0, -w, 0)), V(0, .8, .5), .1 * j, .05, tone, 1);
+      if (j) {
+        b.indices.push(id - 2, id - 1, id, id, id - 1, id + 1);
       }
     }
   }
-  const {neck}=rig;
-  const body=anatomy(rig, paint, light, companion);
-  hairs+=body.hairs;
+  const {neck} = rig;
+  const body = anatomy(rig, paint, light, companion);
+  hairs += body.hairs;
   skin.push(body.mesh);
-  batch(neck).mask=7;
+  batch(neck).mask = 7;
   shape(neck, [[-.36, .012, .018, .018], [-.17, .021, .488, .41], [.12, .078, .58, .495],
     [.36, .152, .568, .493], [.54, .241, .505, .44], [.7, .306, .415, .368], [.86, .352, .221, .195], [.924, .408, .03, .04]],
-    (p, n)=>{
-      const throat=smooth(p.x, .08, .67)*(1-smooth(abs(p.z), .14, .43));
-      return .308+.467*smooth(-n.y, -.3, .64)+.205*throat+.043*sin(p.x*13-p.y*5)+.038*cos(19*p.z+p.x*16);
+    (p, n) => {
+      const throat = smooth(p.x, .08, .67) * (1 - smooth(abs(p.z), .14, .43));
+      return .308 + .467 * smooth(-n.y, -.3, .64) + .205 * throat + .043 * sin(p.x * 13 - p.y * 5) + .038 * cos(19 * p.z + p.x * 16);
     },
-    {fur:(p, n)=>.112+.079*(1-Math.abs(n.y)), tilt:-.51, density:1.15});
-  for(const {foot, front} of rig.limbs) {
-    batch(foot).paw=true;
-    const width=front?1:.91;
-    if(!companion) {
+    {fur: (p, n) => .112 + .079 * (1 - Math.abs(n.y)), tilt: -.51, density: 1.15});
+  for (const {foot, front} of rig.limbs) {
+    batch(foot).paw = true;
+    const width = front ? 1 : .91;
+    if (!companion) {
       oval(foot, .035, -.085, 0, .082, .026, .09, .085);
     }
-    for(let j=0; j<4; j++) {
-      const z=(j-1.5)*.066*width, x=.204-abs(z)*.52;
-      shape(foot, [[x-.112, -.024, .028, .021, z*.82], [x-.04, -.028, .075, .049, z],
-        [x+.028, -.046, .061, .045, z], [x+.072, -.066, .039, .035, z], [x+.086, -.069, .009, .011, z]],
-        (p, n)=>.63+.14*n.y+.04*cos(p.x*42), {fur:.021, density:1.45, tilt:-.72, fine:true});
-      if(!companion) {
+    for (let j = 0; j < 4; j++) {
+      const z = (j - 1.5) * .066 * width;
+      const x = .204 - abs(z) * .52;
+      shape(foot, [[x - .112, -.024, .028, .021, z * .82], [x - .04, -.028, .075, .049, z],
+        [x + .028, -.046, .061, .045, z], [x + .072, -.066, .039, .035, z], [x + .086, -.069, .009, .011, z]],
+        (p, n) => .63 + .14 * n.y + .04 * cos(p.x * 42), {fur: .021, density: 1.45, tilt: -.72, fine: true});
+      if (!companion) {
         oval(foot, x, -.096, z, .048, .014, .031, .078);
       }
-      if(!companion) {
-        shape(foot, [[x+.058, -.061, .017, .014, z], [x+.086, -.066, .013, .011, z],
-          [x+.102, -.076, .007, .006, z], [x+.11, -.092, .001, .001, z]], .134, {kind:1, fine:true});
+      if (!companion) {
+        shape(foot, [[x + .058, -.061, .017, .014, z], [x + .086, -.066, .013, .011, z],
+          [x + .102, -.076, .007, .006, z], [x + .11, -.092, .001, .001, z]], .134, {kind: 1, fine: true});
       }
     }
   }
-  const widths=[.143, .172, .197, .217, .211, .191, .148, .008];
-  for(const [i, node] of rig.tail.entries()) {
-    const r=widths[i], d=widths[i+1], length=i===6?.409:.275;
-    const mid=i===6?.118:(r+d)*.5;
-    shape(node, [[-length, 0, d, d*.88], [-length*.54, 0, mid, mid*.88],
-      [.031, 0, r, r*.89], [.131, 0, r*.46, r*.46]], (p, n)=>{
-        const tip=smooth(i-p.x/.214, 5.2, 6.94);
-        return .265+.51*smooth(-n.y, -.76, .67)-.26*tip;
+  const widths = [.143, .172, .197, .217, .211, .191, .148, .008];
+  for (const [i, node] of rig.tail.entries()) {
+    const r = widths[i];
+    const d = widths[i + 1];
+    const length = i === 6 ? .409 : .275;
+    const mid = i === 6 ? .118 : (r + d) * .5;
+    shape(node, [[-length, 0, d, d * .88], [-length * .54, 0, mid, mid * .88],
+      [.031, 0, r, r * .89], [.131, 0, r * .46, r * .46]], (p, n) => {
+        const tip = smooth(i - p.x / .214, 5.2, 6.94);
+        return .265 + .51 * smooth(-n.y, -.76, .67) - .26 * tip;
       },
-      {fur:i===6?.091:.121, tilt:0});
+      {fur: i === 6 ? .091 : .121, tilt: 0});
   }
   wolfHead(rig, {shape, oval, whisker, batch, random, light, companion});
-  for(const [joint, b] of batches) {
-    const g=new T.BufferGeometry();
-    for(const [key, array, dim] of [['position', b.pos, 3], ['normal', b.norm, 3], ['uv', b.uv, 2], ['coat', b.coat, 3]])
+  for (const [joint, b] of batches) {
+    const g = new T.BufferGeometry();
+    for (const [key, array, dim] of [['position', b.pos, 3], ['normal', b.norm, 3], ['uv', b.uv, 2], ['coat', b.coat, 3]])
     g.setAttribute(key, new T.Float32BufferAttribute(array, dim));
     g.setIndex(b.indices.concat(b.chase));
-    g.userData.full=b.indices.length;
-    g.userData.chase=b.chase.length;
-    const mesh=new T.Mesh(g, paint);
-    mesh.name='Winter coat';
+    g.userData.full = b.indices.length;
+    g.userData.chase = b.chase.length;
+    const mesh = new T.Mesh(g, paint);
+    mesh.name = 'Winter coat';
     joint.add(mesh);
     skin.push(mesh);
   }
-  function show(t, wind, exposed=0, chase=false, moisture=0) {
+  function show(t, wind, exposed = 0, chase = false, moisture = 0) {
     body.animate();
     scanPlane(rig, exposed);
-    for(const o of shell) {
-      o.visible=exposed>0;
+    for (const o of shell) {
+      o.visible = exposed > 0;
       // The depth-only mesh and frost layer cannot discard at the scan edge.
-      for(const child of o.children) {
-        child.visible=exposed===1;
+      for (const child of o.children) {
+        child.visible = exposed === 1;
       }
     }
-    for(const o of skin) {
-      const g=o.geometry, ranges=g.userData;
-      o.visible=exposed<1&&(!chase||ranges.chase>0);
-      if(chase) {
+    for (const o of skin) {
+      const g = o.geometry;
+      const ranges = g.userData;
+      o.visible = exposed < 1 && (!chase || ranges.chase > 0);
+      if (chase) {
         g.setDrawRange(ranges.full, ranges.chase);
       } else {
         g.setDrawRange(0, ranges.full);
       }
     }
-    paint.uniforms.clock.value=t;
-    paint.uniforms.moisture.value=moisture;
-    paint.uniforms.breeze.value=wind;
+    paint.uniforms.clock.value = t;
+    paint.uniforms.moisture.value = moisture;
+    paint.uniforms.breeze.value = wind;
     // The caption pose raises one brow and narrows the other. The natural
     // eyes are shaded on the skull, so move their lids with the same cue.
-    for(const {socket, angle, s} of rig.eyes) {
-      paint.uniforms.expression.value.setComponent(s<0?0:1, socket.rotation.z-angle);
+    for (const {socket, angle, s} of rig.eyes) {
+      paint.uniforms.expression.value.setComponent(s < 0 ? 0 : 1, socket.rotation.z - angle);
     }
   }
   show(0, 0);

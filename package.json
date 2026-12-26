@@ -12,7 +12,7 @@
     "start": "node server.js",
     "test": "node --test \"tests/**/*.test.js\"",
     "test:e2e": "playwright test",
-    "check": "npm test && node tools/scan-assets.mjs && node tools/manifest.mjs --check && gitleaks dir . --no-banner --redact --config .gitleaks.toml",
+    "check": "npm test && node tools/scan-assets.mjs && node tools/manifest.mjs --check && node tools/stats.mjs --check && node tools/export-wolf.mjs --check && gitleaks dir . --no-banner --redact --config .gitleaks.toml",
     "manifest": "node tools/manifest.mjs",
     "stats": "node tools/stats.mjs",
     "forbid": "node tools/forbid.mjs",
