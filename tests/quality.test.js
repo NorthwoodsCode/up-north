@@ -14,3 +14,22 @@ test('only adaptive quality changes during a slow frame sequence', () => {
   assert.equal(fixed.label, 'Ultra');
   assert.ok(auto.fps > 10 && auto.fps < 15);
 });
+
+test('a phone-sized viewport is compact and takes the medium tier on hardware, which is not light', () => {
+  const had = 'innerWidth' in globalThis;
+  const width = globalThis.innerWidth;
+  globalThis.innerWidth = 390;
+  try {
+    const phone = graphics('Auto', false);
+    assert.equal(phone.compact, true);
+    assert.equal(phone.tier, 2);
+    assert.equal(phone.light, false);
+  } finally {
+    if (had) {
+      globalThis.innerWidth = width;
+    } else {
+      delete globalThis.innerWidth;
+    }
+  }
+  assert.equal(graphics('Auto', false).compact, false);
+});

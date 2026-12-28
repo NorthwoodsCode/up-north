@@ -1,5 +1,12 @@
-// Owns the placeholder title screen's proof line: reads content/stats.json and writes the counts into [data-testid=proof].
+// Owns the placeholder title screen: the Play button (opens ?explore=1) and the proof line from content/stats.json ([data-testid=proof]).
 export async function mountTitle(doc) {
+  const play = doc.querySelector('[data-testid="play"]');
+  if (play) {
+    play.disabled = false;
+    play.addEventListener('click', () => {
+      doc.defaultView.location.search = '?explore=1';
+    });
+  }
   const proof = doc.querySelector('[data-testid="proof"]');
   if (!proof) {
     return;

@@ -12,6 +12,19 @@ Every shipped asset is listed here with where it came from. Paths are relative t
 | `assets/timber-lite.glb.gz` | model | exported by `tools/export-wolf.mjs --web --lite` from the rig and `art/sculpt.json.gz`; no prompt, no AI image | `tools/export-wolf.mjs` | 2026-12-24 | none | none | MIT with the code (LICENSE) |
 | `art/sculpt.json.gz` | sculpt data | OLD's Blender 4.3 script `art/sculpt.py` over the rig's profiles; carried unchanged | Blender 4.3 (in OLD) | carried from the source repository | none | none | MIT with the code (LICENSE) |
 | `art/sculpt.py` | script | OLD's Blender 4.3 sculpting script that produced `art/sculpt.json.gz`; carried unchanged, not run by any tool or test here | project author (in OLD) | carried from the source repository | none | none | MIT with the code (LICENSE) |
+| `art/materials.md` | document | the generation prompts of the four image-model textures and the wolf face profile, copied from OLD's art notes | project author | carried from the source repository | text of the prompts | scrubbed of links to OLD | MIT with the code (LICENSE) |
+| `assets/horizon.webp` | texture (aurora and mountains) | image-model generation (built-in ImageGen tool in OLD; vendor, model and date not recorded); converted to WebP with FFmpeg | image model, tool and version not recorded | carried from the source repository | `art/materials.md`, Aurora and mountains | converted to WebP (quality 96) | AI-generated, terms not recorded |
+| `assets/lake.webp` | texture (ice and frost) | image-model generation (built-in ImageGen tool in OLD; vendor, model and date not recorded); converted to WebP with FFmpeg | image model, tool and version not recorded | carried from the source repository | `art/materials.md`, Ice and frost | converted to WebP (quality 92) | AI-generated, terms not recorded |
+| `assets/fir.webp` | texture (black spruce cutout) | image-model generation (built-in ImageGen tool in OLD; vendor, model and date not recorded); converted to WebP with FFmpeg | image model, tool and version not recorded | carried from the source repository | `art/materials.md`, Black spruce | converted to WebP with alpha (quality 92) | AI-generated, terms not recorded |
+| `assets/alloy.webp` | texture (graphite and titanium) | image-model generation (built-in ImageGen tool in OLD; vendor, model and date not recorded); converted to WebP with FFmpeg | image model, tool and version not recorded | carried from the source repository | `art/materials.md`, Graphite and titanium | converted to WebP (quality 92) | AI-generated, terms not recorded |
+| `assets/machining.webp` | packed surface map | seeded script `scripts/surfaces.js` in OLD, not carried; red and green are surface slope, blue is wear | OLD script, seeded geometry and noise | carried from the source repository | none | none | original work, MIT (LICENSE) |
+| `assets/inclusions.webp` | packed surface map | seeded script `scripts/surfaces.js` in OLD, not carried; red is fracture network, green air pockets, blue fine bubbles | OLD script, seeded geometry and noise | carried from the source repository | none | none | original work, MIT (LICENSE) |
+| `assets/bark.webp` | texture | Poly Haven Fir Tree 01, 1K diffuse bark map | Rico Cilliers and Rob Tuytel (Poly Haven) | download date not recorded | none | converted from JPG to WebP (quality 80) | CC0 |
+| `assets/needles.webp` | texture | Poly Haven Fir Tree 01, 1K twig diffuse map | Rico Cilliers and Rob Tuytel (Poly Haven) | download date not recorded | none | converted from JPG to WebP (quality 80) | CC0 |
+| `assets/needleMask.webp` | texture | Poly Haven Fir Tree 01, 1K twig opacity map | Rico Cilliers and Rob Tuytel (Poly Haven) | download date not recorded | none | converted from JPG to WebP (quality 80) | CC0 |
+| `assets/granite.webp` | texture | Poly Haven Rock Face 03, 1K diffuse map | Dario Barresi and Rico Cilliers (Poly Haven) | download date not recorded | none | converted from JPG to WebP (quality 80) | CC0 |
+| `assets/graniteNormal.webp` | texture | Poly Haven Rock Face 03, 1K OpenGL normal map | Dario Barresi and Rico Cilliers (Poly Haven) | download date not recorded | none | converted from JPG to WebP (quality 80) | CC0 |
+| `assets/mask.webp` | texture (wolf face profile) | image-model generation (built-in image generator in OLD; vendor, model and date not recorded); strict left-facing profile used by the coat shader; converted to WebP with FFmpeg | image model, tool and version not recorded | carried from the source repository | `art/materials.md`, Wolf face profile | converted to WebP (quality 94) | AI-generated, terms not recorded |
 
 ## To be added
 
@@ -21,14 +34,6 @@ repository.
 
 | file | kind | known provenance | prompt | licence |
 | --- | --- | --- | --- | --- |
-| horizon texture (aurora and mountains) | texture | image model (built-in ImageGen tool), source repository `art/materials` | recorded in the source repository; to be copied at carry time | AI-generated, terms not recorded |
-| lake texture (ice and frost) | texture | image model (built-in ImageGen tool) | recorded in the source repository | AI-generated, terms not recorded |
-| fir texture (black spruce) | texture | image model (built-in ImageGen tool) | recorded in the source repository | AI-generated, terms not recorded |
-| alloy texture (graphite and titanium) | texture | image model (built-in ImageGen tool) | recorded in the source repository | AI-generated, terms not recorded |
-| machining map | packed surface map | generated by the seeded script `scripts/surfaces.js` | none | original work |
-| inclusions map | packed surface map | generated by the seeded script `scripts/surfaces.js` | none | original work |
-| bark, needles, needle mask | texture | Poly Haven Fir Tree 01 by Rico Cilliers and Rob Tuytel; converted to WebP | none | CC0, download date not recorded |
-| granite, granite normal | texture | Poly Haven Rock Face 03 by Dario Barresi and Rico Cilliers; converted to WebP | none | CC0, download date not recorded |
 | timber-winter plate | hero plate | image model (built-in ImageGen tool) | recorded in the source repository | AI-generated, terms not recorded |
 | timber-portrait plate | hero plate | image model (built-in ImageGen tool), edited from the winter plate | recorded in the source repository | AI-generated, terms not recorded |
 | 02-machinery plate | hero plate | image model (built-in ImageGen tool) | prompt not recorded in the source repository | AI-generated, terms not recorded |

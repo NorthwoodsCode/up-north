@@ -3,7 +3,7 @@
 Up North is a quiet Wisconsin-winter game about Timber, a brass-jointed wolf who reads the land. It is a new repository,
 built from the owner's earlier game by lifting the parts that held up. The first act, "First Light", opens in Wausau.
 
-Status: M2b. The simulation and the wolf rig are built and tested; nothing is playable yet.
+Status: M3a, the world renders. Play opens the valley to look around; nothing else is playable yet.
 
 ## Run
 

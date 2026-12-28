@@ -72,3 +72,9 @@ button:disabled {
   .mark { width: 40px; height: 40px; }
   h1 { font-size: 2.5rem; }
 }
+
+/* Explore: the canvas fills the viewport; the host drops the title layout. */
+main.world { display: block; padding: 0; min-height: 0; height: 100vh; height: 100dvh; overflow: hidden; }
+.world-canvas { display: block; width: 100vw; height: 100vh; height: 100dvh; background: var(--bg); touch-action: none; }
+.world-error { margin: 0; padding: 2rem 1.25rem; text-align: center; color: var(--ink); }
+.world-error a { color: var(--accent); }

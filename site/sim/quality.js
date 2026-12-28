@@ -1,4 +1,5 @@
-// Ported from OLD site/lib/quality.js: graphics quality tiers, pixel budgets and the adaptive frame-rate sampler.
+// Ported from OLD site/lib/quality.js: graphics quality tiers, pixel budgets and the adaptive frame-rate sampler. New: the compact
+// getter (a phone-sized viewport), read by render/world.js for the lite model (D-31).
 export const levels = ['Potato', 'Low', 'Medium', 'High', 'Ultra', 'Cinematic'];
 const limits = [145000, 335000, 840000, 1540000, 2540000, 4300000];
 const reflection = [.22, .28, .38, .5, .63, .8];
@@ -23,6 +24,9 @@ export function graphics(mode, software, offline = false) {
     },
     get light() {
       return tier <= 1;
+    },
+    get compact() {
+      return compact;
     },
     get fps() {
       return fps;

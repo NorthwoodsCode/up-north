@@ -1,7 +1,9 @@
-// Owns the position subsystem (D-05): the walker's fields, spawn, jump, travel and the collision slide against streamed solids.
+// Owns the position subsystem (D-05): the walker's fields, spawn, jump, travel, the collision slide against streamed solids and the
+// gait (./gait.js) after the slide, as OLD's roam step ordered them; the body always faces the way it moved (OLD faced the aim).
 import {ground, inBounds, northEdge, radius as worldRadius} from './region.js';
 import {clamp} from './util.js';
 import {travel} from './travel.js';
+import {track} from './gait.js';
 import {solid, nearSolids} from './navigation.js';
 
 const {abs, hypot} = Math;
@@ -86,12 +88,15 @@ export const walkerSubsystem = {
     // A mounted walker is carried by the sled subsystem, which places s.x, s.z and s.y.
     if (s.sled) return;
     if (input.jump && s.lift === 0 && s.vertical === 0) s.vertical = 6.45;
+    const x = s.x;
+    const z = s.z;
     const alert = travel(s, input, dt);
     if (alert) {
       s.message = alert;
       s.until = s.time + 2.5;
     }
     collide(s);
+    track(s, x, z, dt, null);
     s.y = ground(s.x, s.z) + s.lift;
   },
 };

@@ -1,9 +1,11 @@
 // Owns the companion subsystem (D-14), the white wolf: still, follow, refuse, notice and scout modes over OLD's breadcrumb follow.
-// Ported from OLD site/lib/roam.js track, approach, accompany and follow: the crumb trail, the stride rule, the snap and the detour route.
+// Ported from OLD site/lib/roam.js approach, accompany and follow (track is ./gait.js): the crumb trail, the stride rule, the snap and
+// the detour route.
 // Cut: the pack commands (Stay, Track, Assist), the generator plate, the deer watching, the stage numbers and the backwater slowdown.
 // Changed from OLD: she stops at two crumbs (OLD: three), does not move while the walker is within 1.4 m, drops crumbs without lift,
 // does not smooth the load, and snaps to one of the last five crumbs (OLD: the first).
 // The notice and scout triggers and the laying of scent arrive with section 3.1 steps 8 to 10 at M4a; here they are called directly.
+import {track} from './gait.js';
 import {pace, ice, companion as tuning} from '../content/tuning.js';
 import {inBounds, prison, distance} from './region.js';
 import {clamp} from './util.js';
@@ -11,7 +13,7 @@ import {clearStep, route, scentTrail} from './navigation.js';
 import {collide} from './walker.js';
 import {thickness, onIce} from './ice-thickness.js';
 
-const {atan2, cos, exp, hypot, max, min, sin, PI} = Math;
+const {atan2, max, min, PI} = Math;
 
 export const companionModes = ['still', 'follow', 'refuse', 'notice', 'scout'];
 
@@ -23,33 +25,6 @@ const keptOnSnap = 5;
 const crumbsToStop = 2; // OLD stopped at three crumbs, which left her 3.2 m behind a standing walker; two keeps her inside 3 m
 const resumeEvery = .4;
 const sampleEvery = 1;
-
-const ease = t => {
-  const clamped = clamp(t, 0, 1);
-  return clamped * clamped * (3 - 2 * clamped);
-};
-
-// OLD's track: smooth the pace, the stride phase and the heading toward the way she moved, or toward the given face.
-function track(p, x, z, dt, face) {
-  const dx = p.x - x;
-  const dz = p.z - z;
-  const moved = hypot(dx, dz);
-  if (!(dt > 0)) {
-    return;
-  }
-  const change = moved / dt - p.pace;
-  p.pace += change * (1 - exp(-dt * 13));
-  p.stride += moved;
-  p.phase += moved * 2 * PI / (2.32 + 2.106 * ease((p.pace - 5) / 4));
-  let steering = 0;
-  if (moved > .00001 || face != null) {
-    const angle = (face ?? atan2(dx, -dz)) - p.heading;
-    const delta = clamp(atan2(sin(angle), cos(angle)), -dt * 10, dt * 10);
-    p.heading += delta;
-    steering = delta / (dt * 10);
-  }
-  p.turn += (steering - p.turn) * (1 - exp(-dt * 16));
-}
 
 const facing = (from, to) => atan2(to.x - from.x, from.z - to.z);
 

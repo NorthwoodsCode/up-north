@@ -1,4 +1,5 @@
 // New for M1: the walker's world-edge clamp, bounded loading and the relay flags it owns until the relay subsystem at M4b.
+// M3a: the gait (stride, phase, heading, turn) advances with movement, from sim/gait.js.
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import {world, teleport, reload} from './fixture.js';
@@ -41,4 +42,22 @@ test('a blob with a position outside the world loads at spawn', () => {
 
 test('a fresh walker has no fracture', () => {
   assert.equal(world().fracture, null);
+});
+
+test('the gait advances while the walker moves and the body faces the way it went', () => {
+  const s = world(1);
+  for (let i = 0; i < 60; i++) step(s, {forward: 1, yaw: 0}, .1);
+  assert.ok(s.pace > 1, `pace ${s.pace}`);
+  assert.ok(s.stride > 1, `stride ${s.stride}`);
+  assert.ok(s.phase > 1, `phase ${s.phase}`);
+  assert.ok(Math.abs(s.heading) < .01, `heading ${s.heading}`);
+  const phase = s.phase;
+  for (let i = 0; i < 40; i++) step(s, {forward: 1, yaw: Math.PI / 2}, .1);
+  assert.ok(s.phase > phase, 'the stride goes on');
+  assert.ok(s.heading > 1, `the body turned toward the way it moved: ${s.heading}`);
+  for (let i = 0; i < 40; i++) step(s, {}, .1);
+  const resting = s.phase;
+  step(s, {}, .1);
+  assert.equal(s.phase, resting, 'a still walker does not stride');
+  assert.ok(Math.abs(s.turn) < .01, `the lean settles: ${s.turn}`);
 });
